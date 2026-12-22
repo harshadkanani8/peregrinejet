@@ -1,0 +1,2070 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PeregrineJet — Modern C++ HTTP Client Documentation</title>
+  <meta name="description" content="Official documentation for PeregrineJet, a lightweight, header-only C++ HTTP/HTTPS client.">
+  <link rel="icon" type="image/png" href="assets/logo.svg">
+  <link rel="stylesheet" href="css/notate-theme.css">
+  <link rel="stylesheet" href="css/syntax.css">
+</head>
+
+<body>
+
+  <!-- Top Navigation Bar -->
+  <header class="layout-top-nav">
+    <div class="nav-brand-wrapper">
+      <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle Menu" aria-expanded="false">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+      </button>
+      <a href="#home" class="nav-brand">
+        <img src="assets/logo.svg" alt="PeregrineJet Logo" class="nav-brand-logo-img">
+        <span class="nav-brand-title">PeregrineJet</span>
+        <span class="nav-brand-tag">v1.0.0</span>
+      </a>
+    </div>
+
+    <nav class="nav-menu">
+      <a href="#home" class="nav-link">Home</a>
+      <a href="#quickstart" class="nav-link">Quickstart</a>
+      <a href="#download" class="nav-link">Integration</a>
+      <a href="#architecture" class="nav-link">Architecture</a>
+      <a href="#module-session" class="nav-link">Modules</a>
+      <a href="#guide-rest" class="nav-link">Guides</a>
+      <a href="#examples-hub" class="nav-link">Examples</a>
+      <a href="#roadmap" class="nav-link">Roadmap</a>
+      <a href="#api-reference" class="nav-link">API Reference</a>
+    </nav>
+
+    <div class="nav-actions">
+      <button class="nav-search-btn" data-action="open-search" aria-label="Search Documentation" title="Quick Search (Ctrl+K)">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="11" cy="11" r="8"></circle>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+        </svg>
+        <span class="nav-search-btn-text">Search...</span>
+        <kbd class="nav-search-btn-kbd">Ctrl K</kbd>
+      </button>
+      <a href="https://github.com/harshadkanani8/peregrinejet" target="_blank" rel="noopener" class="nav-icon-link"
+        aria-label="GitHub Repository" title="GitHub Repository (harshadkanani8/peregrinejet)">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+          <path
+            d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z" />
+        </svg>
+      </a>
+      <button class="theme-toggle-btn" id="themeToggleBtn" aria-label="Toggle Theme" title="Toggle Light/Dark Theme"></button>
+      <a href="#download" class="button button-outline nav-btn-download">
+        <span>Download</span>
+      </a>
+      <a href="#quickstart" class="button button-primary nav-btn-getstarted">Get Started</a>
+    </div>
+  </header>
+
+  <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+
+  <!-- Master Layout Container -->
+  <div class="layout">
+
+    <!-- Sticky Left Sidebar Navigation -->
+    <aside class="layout-side-nav" id="sideNav">
+      <div class="side-nav-mobile-header">
+        <div class="side-nav-mobile-brand">
+          <img src="assets/logo.svg" alt="PeregrineJet Logo" class="side-nav-mobile-logo" />
+          <div class="side-nav-mobile-title-group">
+            <span class="side-nav-mobile-title">PeregrineJet</span>
+            <span class="side-nav-mobile-badge">v1.0.0</span>
+          </div>
+        </div>
+        <button class="side-nav-close-btn" id="sideNavCloseBtn" aria-label="Close navigation menu" title="Close Menu">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+
+      <div class="side-nav-body">
+        <button class="search-trigger-btn" data-action="open-search" aria-label="Search Documentation">
+          <div class="search-trigger-content">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+            <span>Search docs...</span>
+          </div>
+          <kbd class="search-shortcut">Ctrl K</kbd>
+        </button>
+
+        <nav class="side-nav-accordion" style="display: flex; flex-direction: column; gap: 12px;">
+          <div class="nav-section">
+      <div class="nav-section-title">
+        <div class="nav-section-title-icon">
+          <span class="nav-section-icon-badge">🚀</span>
+          <span class="nav-section-title-text">Getting Started</span>
+        </div>
+        <div class="nav-section-title-meta">
+          <span class="nav-section-count">4</span>
+          <svg class="chevron-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polyline points="6 9 12 15 18 9"></polyline>
+          </svg>
+        </div>
+      </div>
+      <div class="nav-section-list">
+        <a href="#overview" class="nav-item-link">Overview &amp; Philosophy</a><a href="#quickstart" class="nav-item-link">Quickstart Guide</a><a href="#download" class="nav-item-link">CMake &amp; Integration</a><a href="#architecture" class="nav-item-link">Architecture &amp; Lifecycle</a>
+      </div>
+    </div><div class="nav-section">
+      <div class="nav-section-title">
+        <div class="nav-section-title-icon">
+          <span class="nav-section-icon-badge">📦</span>
+          <span class="nav-section-title-text">Module Reference</span>
+        </div>
+        <div class="nav-section-title-meta">
+          <span class="nav-section-count">7</span>
+          <svg class="chevron-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polyline points="6 9 12 15 18 9"></polyline>
+          </svg>
+        </div>
+      </div>
+      <div class="nav-section-list">
+        <a href="#module-session" class="nav-item-link">01. Session &amp; Top-Level API</a><a href="#module-reqres" class="nav-item-link">02. Request &amp; Response</a><a href="#module-wire" class="nav-item-link">03. Wire Codec &amp; Gzip</a><a href="#module-pool" class="nav-item-link">04. Pool, TLS &amp; Proxies</a><a href="#module-cookies" class="nav-item-link">05. CookieJar (RFC 6265)</a><a href="#module-auth" class="nav-item-link">06. Auth &amp; Hooks</a><a href="#module-json" class="nav-item-link">07. Json, Url &amp; Multipart</a>
+      </div>
+    </div><div class="nav-section">
+      <div class="nav-section-title">
+        <div class="nav-section-title-icon">
+          <span class="nav-section-icon-badge">🛠️</span>
+          <span class="nav-section-title-text">Feature Guides</span>
+        </div>
+        <div class="nav-section-title-meta">
+          <span class="nav-section-count">5</span>
+          <svg class="chevron-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polyline points="6 9 12 15 18 9"></polyline>
+          </svg>
+        </div>
+      </div>
+      <div class="nav-section-list">
+        <a href="#guide-rest" class="nav-item-link">REST JSON Client</a><a href="#guide-proxies" class="nav-item-link">Proxies, NO_PROXY &amp; mTLS</a><a href="#guide-streaming" class="nav-item-link">Streaming &amp; MockAdapter</a><a href="#guide-advanced" class="nav-item-link">Advanced Usage</a><a href="#guide-auth" class="nav-item-link">Authentication Guide</a>
+      </div>
+    </div><div class="nav-section">
+      <div class="nav-section-title">
+        <div class="nav-section-title-icon">
+          <span class="nav-section-icon-badge">💻</span>
+          <span class="nav-section-title-text">Examples</span>
+        </div>
+        <div class="nav-section-title-meta">
+          <span class="nav-section-count">6</span>
+          <svg class="chevron-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polyline points="6 9 12 15 18 9"></polyline>
+          </svg>
+        </div>
+      </div>
+      <div class="nav-section-list">
+        <a href="#examples-hub" class="nav-item-link">Examples Overview</a><a href="#example-hello" class="nav-item-link">01. Hello GET</a><a href="#example-rest" class="nav-item-link">02. JSON REST Client</a><a href="#example-sessions" class="nav-item-link">03. Sessions &amp; Cookies</a><a href="#example-auth" class="nav-item-link">04. Auth &amp; Hooks</a><a href="#example-uploads" class="nav-item-link">05. Streaming &amp; Uploads</a>
+      </div>
+    </div><div class="nav-section">
+      <div class="nav-section-title">
+        <div class="nav-section-title-icon">
+          <span class="nav-section-icon-badge">🗺️</span>
+          <span class="nav-section-title-text">Reference</span>
+        </div>
+        <div class="nav-section-title-meta">
+          <span class="nav-section-count">3</span>
+          <svg class="chevron-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polyline points="6 9 12 15 18 9"></polyline>
+          </svg>
+        </div>
+      </div>
+      <div class="nav-section-list">
+        <a href="#roadmap" class="nav-item-link">Roadmap &amp; Compatibility</a><a href="#faq" class="nav-item-link">FAQ &amp; Troubleshooting</a><a href="#appendix" class="nav-item-link">Appendix: Abbreviations</a>
+      </div>
+    </div><div class="nav-section">
+      <div class="nav-section-title">
+        <div class="nav-section-title-icon">
+          <span class="nav-section-icon-badge">📚</span>
+          <span class="nav-section-title-text">4.1 Developer Interface</span>
+        </div>
+        <div class="nav-section-title-meta">
+          <span class="nav-section-count">10</span>
+          <svg class="chevron-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polyline points="6 9 12 15 18 9"></polyline>
+          </svg>
+        </div>
+      </div>
+      <div class="nav-section-list">
+        <a href="#api-reference" class="nav-item-link">4.1 Overview</a><a href="#api-main" class="nav-item-link">4.1.1 Main Interface</a><a href="#api-exceptions" class="nav-item-link">4.1.2 Exceptions</a><a href="#api-sessions" class="nav-item-link">4.1.3 Request Sessions</a><a href="#api-lower" class="nav-item-link">4.1.4 Request &amp; Response</a><a href="#api-lower-lower" class="nav-item-link">4.1.5 PreparedRequest &amp; Adapters</a><a href="#api-auth" class="nav-item-link">4.1.6 Authentication</a><a href="#api-encodings" class="nav-item-link">4.1.7 Encodings</a><a href="#api-cookies" class="nav-item-link">4.1.8 Cookies</a><a href="#api-codes" class="nav-item-link">4.1.9 Status Code Lookup</a>
+      </div>
+    </div>
+        </nav>
+
+        <!-- Sidebar Footer Badges -->
+        <div class="side-nav-footer">
+          <div class="side-nav-footer-badges">
+            <span class="side-nav-badge-pill">v1.0.0</span>
+            <span class="side-nav-badge-pill">Header-Only</span>
+          </div>
+          <div class="side-nav-footer-meta">
+            <span>License: <strong>Apache-2.0</strong></span>
+          </div>
+          <div class="side-nav-footer-meta">
+            <span>&copy; 2026 <strong>Harshad Kanani</strong></span>
+          </div>
+          <a href="https://github.com/harshadkanani8/peregrinejet" target="_blank" rel="noopener" class="side-nav-star-btn">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12 .587l3.668 7.431 8.2 1.192-5.934 5.784 1.399 8.166-7.333-3.856-7.333 3.856 1.399-8.166-5.934-5.784 8.2-1.192zm0 5.702l-2.227 4.513-4.981.724 3.604 3.513-.85 4.957 4.454-2.341 4.455 2.341-.851-4.957 3.604-3.513-4.98-.724-2.228-4.513z"/>
+            </svg>
+            <span>Star on GitHub</span>
+          </a>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main class="layout-main">
+
+      <!-- HOME VIEW -->
+      <div id="homeView" style="display: flex; flex-direction: column; gap: 36px;">
+
+        <!-- Hero Title Card -->
+        <section class="hero-title-card">
+          <div class="hero-shape-bg"></div>
+          <div class="hero-title-content">
+            <div class="hero-title-tag">C++ HTTP Client</div>
+            <h1 class="hero-title-h1">PeregrineJet Documentation</h1>
+            <p class="hero-title-sub">
+              A modern, header-only C++ HTTP/HTTPS client library engineered for developer productivity, connection pooling, OpenSSL TLS security, and clean, ergonomic APIs.
+            </p>
+            <div class="hero-actions">
+              <a href="#quickstart" class="button button-primary">Get Started</a>
+              <a href="#download" class="button button-secondary">Download v1.0.0</a>
+              <a href="https://github.com/harshadkanani8/peregrinejet" target="_blank" rel="noopener"
+                class="button button-outline" style="display: inline-flex; align-items: center; gap: 8px;">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                  <path
+                    d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z" />
+                </svg>
+                <span>GitHub</span>
+              </a>
+              <a href="#architecture" class="button button-outline">View Architecture</a>
+            </div>
+
+            <!-- Quick Clone Snippet Box -->
+            <div class="hero-clone-box">
+              <span class="hero-clone-prefix">$</span>
+              <code class="hero-clone-cmd">git clone https://github.com/harshadkanani8/peregrinejet.git</code>
+              <button class="hero-clone-copy copy-btn" title="Copy to clipboard" aria-label="Copy command">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                  <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                </svg>
+              </button>
+            </div>
+
+            <div class="hero-meta-strip">
+              <div class="hero-meta-item"><span>&#9889;</span> <span>Header-Only</span></div>
+              <div class="hero-meta-item"><span>&#128274;</span> <span>OpenSSL TLS + SNI + mTLS</span></div>
+              <div class="hero-meta-item"><span>&#127850;</span> <span>RFC 6265 CookieJar</span></div>
+              <div class="hero-meta-item"><span>&#128260;</span> <span>ConnectionPool &amp; Redirects</span></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Category Cards Grid -->
+        <section>
+          <div class="section-heading">
+            <h2 class="section-title"><span>&#128218;</span> <span>Explore by Category</span></h2>
+          </div>
+          <div class="category-grid">
+            <a href="#quickstart" class="category-card">
+              <div class="category-icon-wrapper">&#128640;</div>
+              <div class="category-card-title">Getting Started</div>
+              <div class="category-card-desc">Quickstart guide, 5-layer Sans-I/O architecture, and CMake setup for C++ projects.</div>
+              <div class="category-card-footer">Read guides &rarr;</div>
+            </a>
+            <a href="#module-session" class="category-card">
+              <div class="category-icon-wrapper">&#128230;</div>
+              <div class="category-card-title">Client Modules</div>
+              <div class="category-card-desc">Deep-dive references covering Session, PreparedRequest, Wire Parser, ConnectionPool, Cookies, and Auth.</div>
+              <div class="category-card-footer">Explore modules &rarr;</div>
+            </a>
+            <a href="#guide-rest" class="category-card">
+              <div class="category-icon-wrapper">&#128736;&#65039;</div>
+              <div class="category-card-title">Feature Guides</div>
+              <div class="category-card-desc">Practical guides for REST JSON clients, HTTP/CONNECT proxies, mTLS, and chunked streaming.</div>
+              <div class="category-card-footer">View guides &rarr;</div>
+            </a>
+            <a href="#examples-hub" class="category-card">
+              <div class="category-icon-wrapper">&#128187;</div>
+              <div class="category-card-title">Runnable Examples</div>
+              <div class="category-card-desc">5 complete compiling apps: Hello GET, JSON REST, Sessions/Cookies, Auth/Hooks, and Streaming/Uploads.</div>
+              <div class="category-card-footer">Explore examples &rarr;</div>
+            </a>
+            <a href="#api-reference" class="category-card">
+              <div class="category-icon-wrapper">&#128506;&#65039;</div>
+              <div class="category-card-title">Reference &amp; Roadmap</div>
+              <div class="category-card-desc">Master API catalog, RequestException hierarchy, status codes, and v1.1+ roadmap.</div>
+              <div class="category-card-footer">Browse API &rarr;</div>
+            </a>
+          </div>
+        </section>
+
+        <!-- Featured Modules Grid -->
+        <section>
+          <div class="section-heading">
+            <h2 class="section-title"><span>&#11088;</span> <span>Featured Modules</span></h2>
+          </div>
+          <div class="article-grid">
+            <a href="#module-session" class="article-card">
+              <span class="article-badge">Module 01</span>
+              <div class="article-card-title">Session &amp; Redirect Engine</div>
+              <div class="article-card-desc">Persistent headers, CookieJar, longest-prefix mount(), and cross-host Authorization stripping.</div>
+            </a>
+            <a href="#module-pool" class="article-card">
+              <span class="article-badge">Module 04</span>
+              <div class="article-card-title">ConnectionPool, TLS &amp; Proxies</div>
+              <div class="article-card-desc">Thread-safe keep-alive socket reuse, OpenSSL SNI + mTLS, HTTP CONNECT, and SOCKS4/4a/5/5h tunneling.</div>
+            </a>
+            <a href="#module-auth" class="article-card">
+              <span class="article-badge">Module 06</span>
+              <div class="article-card-title">Basic, Bearer &amp; Digest Auth</div>
+              <div class="article-card-desc">OpenSSL EVP Digest 401 challenge-response retry, .netrc lookup, and HookRegistry callbacks.</div>
+            </a>
+            <a href="#example-uploads" class="article-card">
+              <span class="article-badge">Example 05</span>
+              <div class="article-card-title">Chunked Streaming &amp; Uploads</div>
+              <div class="article-card-desc">Incremental de-chunking with iter_lines() and RFC 7578 FormFile multipart uploads.</div>
+            </a>
+          </div>
+        </section>
+
+      </div>
+
+      <!-- ARTICLE VIEW -->
+      <div id="articleView" style="display: none; flex-direction: column; gap: 20px;">
+        <div class="breadcrumbs">
+          <a href="#home">Home</a>
+          <span class="breadcrumbs-separator">/</span>
+          <span id="breadcrumbCategory">Category</span>
+          <span class="breadcrumbs-separator">/</span>
+          <span class="breadcrumbs-current" id="breadcrumbCurrent">Article</span>
+        </div>
+
+        <article class="article-view">
+          <div class="doc-article-content" data-doc-id="overview" data-category="Getting Started" data-title="Overview &amp; Client Philosophy">
+      <header class="article-header">
+        <span class="article-badge">Getting Started</span>
+        <h1 class="article-title">Overview &amp; Client Philosophy</h1>
+        <p class="article-lead">Header-only C++ HTTP/1.1 &amp; HTTPS client, built as the companion to Peregrine++.</p>
+        <div class="article-meta">
+          <span>License: Apache-2.0</span>
+          <span>&bull;</span>
+          <span>Header-Only</span>
+        </div>
+      </header>
+      <div class="rich-text">
+        
+     <h2>Why PeregrineJet?</h2>
+     <p><strong>PeregrineJet</strong> (<code>namespace peregrinejet</code> / alias <code>pj</code>) delivers clean, intuitive HTTP client ergonomics in native C++—header-only, thread-safe, and powered by OpenSSL + POSIX/Winsock2.</p>
+     <h3>Key Capabilities</h3>
+     <ul>
+       <li><strong>Stateless &amp; Stateful APIs:</strong> One-line <code>pj::get()</code> / <code>pj::post()</code> plus persistent <code>pj::Session</code>.</li>
+       <li><strong>5-Layer Sans-I/O Core:</strong> HTTP parsing, URL/IDNA, cookies, and multipart encoding are decoupled from sockets for millisecond in-memory testing.</li>
+       <li><strong>Connection Pooling &amp; TLS:</strong> Keep-alive <code>ConnectionPool</code>, OpenSSL TLS 1.2/1.3, SNI, hostname/IP verification, and mTLS.</li>
+       <li><strong>Production HTTP Semantics:</strong> RFC 6265 <code>CookieJar</code>, Basic/Bearer/Digest auth, <code>.netrc</code>, HTTP/<code>CONNECT</code> &amp; SOCKS4/4a/5/5h proxies, <code>NO_PROXY</code>, <code>gzip</code>/<code>deflate</code>, automatic non-UTF-8 transcoding, and chunked streaming.</li>
+     </ul>
+     
+      </div>
+      <div class="article-nav-grid"><a href="#quickstart" class="article-nav-card next"><span class="article-nav-label">Next &rarr;</span><span class="article-nav-title">Quickstart (Complete Guide)</span></a></div>
+    </div><div class="doc-article-content" data-doc-id="quickstart" data-category="Getting Started" data-title="Quickstart (Complete Guide)">
+      <header class="article-header">
+        <span class="article-badge">Getting Started</span>
+        <h1 class="article-title">Quickstart (Complete Guide)</h1>
+        <p class="article-lead">Make requests, URL params, JSON/binary content, custom headers, forms, multipart files, status codes, cookies, redirects, and timeouts.</p>
+        <div class="article-meta">
+          <span>License: Apache-2.0</span>
+          <span>&bull;</span>
+          <span>Header-Only</span>
+        </div>
+      </header>
+      <div class="rich-text">
+        
+     <h2>1. Make a Request</h2>
+     <div class="code-block-wrapper">
+  <div class="code-header">
+    <span class="code-lang-tag">C++</span>
+    <button class="copy-btn" aria-label="Copy code">Copy</button>
+  </div>
+  <pre class="code-content"><code><span class="hl-preprocessor">#include</span><span class="hl-string"> &lt;iostream&gt;</span>
+<span class="hl-preprocessor">#include</span><span class="hl-string"> &quot;peregrinejet/peregrinejet.hpp&quot;</span>
+
+<span class="hl-type">int</span> main() {
+    <span class="hl-type">auto</span> r_get  = <span class="hl-type">pj</span>::get(<span class="hl-string">&quot;https://httpbin.org/get&quot;</span>);
+    <span class="hl-type">auto</span> r_post = <span class="hl-type">pj</span>::post(<span class="hl-string">&quot;https://httpbin.org/post&quot;</span>);
+    <span class="hl-type">auto</span> r_put  = <span class="hl-type">pj</span>::put(<span class="hl-string">&quot;https://httpbin.org/put&quot;</span>);
+    <span class="hl-type">auto</span> r_del  = <span class="hl-type">pj</span>::del(<span class="hl-string">&quot;https://httpbin.org/delete&quot;</span>);
+    <span class="hl-type">auto</span> r_head = <span class="hl-type">pj</span>::head(<span class="hl-string">&quot;https://httpbin.org/get&quot;</span>);
+    <span class="hl-type">auto</span> r_opt  = <span class="hl-type">pj</span>::options(<span class="hl-string">&quot;https://httpbin.org/get&quot;</span>);
+    <span class="hl-keyword">return</span> <span class="hl-number">0</span>;
+}</code></pre>
+</div>
+     <h2>2. Passing Parameters in URLs</h2>
+     <div class="code-block-wrapper">
+  <div class="code-header">
+    <span class="code-lang-tag">C++</span>
+    <button class="copy-btn" aria-label="Copy code">Copy</button>
+  </div>
+  <pre class="code-content"><code><span class="hl-type">pj</span>::<span class="hl-type">RequestOptions</span> opts;
+opts.params = {{<span class="hl-string">&quot;key1&quot;</span>, <span class="hl-string">&quot;value1&quot;</span>}, {<span class="hl-string">&quot;key2&quot;</span>, <span class="hl-string">&quot;value2&quot;</span>}};
+<span class="hl-type">auto</span> r = <span class="hl-type">pj</span>::get(<span class="hl-string">&quot;https://httpbin.org/get&quot;</span>, opts);
+<span class="hl-comment">// r.url -&gt; &quot;https://httpbin.org/get?key1=value1&amp;key2=value2&quot;</span></code></pre>
+</div>
+     <h2>3. Response Content, Encoding &amp; JSON</h2>
+     <div class="code-block-wrapper">
+  <div class="code-header">
+    <span class="code-lang-tag">C++</span>
+    <button class="copy-btn" aria-label="Copy code">Copy</button>
+  </div>
+  <pre class="code-content"><code><span class="hl-type">auto</span> r = <span class="hl-type">pj</span>::get(<span class="hl-string">&quot;https://api.github.com/events&quot;</span>);
+<span class="hl-type">std</span>::cout &lt;&lt; <span class="hl-string">&quot;Status: &quot;</span> &lt;&lt; r.status_code &lt;&lt; <span class="hl-string">&quot; Encoding: &quot;</span> &lt;&lt; r.encoding &lt;&lt; <span class="hl-string">&quot;\n&quot;</span>;
+<span class="hl-type">std</span>::<span class="hl-type">string</span> raw = r.text();     <span class="hl-comment">// Auto-decompressed if gzip/deflate</span>
+<span class="hl-type">pj</span>::<span class="hl-type">Json</span> parsed = r.json();     <span class="hl-comment">// Throws pj::JSONDecodeError on invalid JSON</span></code></pre>
+</div>
+     <h2>4. Custom Headers, Forms &amp; Multipart File Uploads</h2>
+     <div class="code-block-wrapper">
+  <div class="code-header">
+    <span class="code-lang-tag">C++</span>
+    <button class="copy-btn" aria-label="Copy code">Copy</button>
+  </div>
+  <pre class="code-content"><code><span class="hl-type">pj</span>::<span class="hl-type">RequestOptions</span> form_opts;
+form_opts.headers.set(<span class="hl-string">&quot;User-Agent&quot;</span>, <span class="hl-string">&quot;my-app/1.0&quot;</span>);
+form_opts.form = {{<span class="hl-string">&quot;key1&quot;</span>, <span class="hl-string">&quot;value1&quot;</span>}, {<span class="hl-string">&quot;key2&quot;</span>, <span class="hl-string">&quot;value2&quot;</span>}};
+<span class="hl-type">auto</span> r1 = <span class="hl-type">pj</span>::post(<span class="hl-string">&quot;https://httpbin.org/post&quot;</span>, form_opts);
+
+<span class="hl-type">pj</span>::<span class="hl-type">RequestOptions</span> up_opts;
+up_opts.files.push_back(<span class="hl-type">pj</span>::<span class="hl-type">FormFile</span>::from_disk(<span class="hl-string">&quot;file&quot;</span>, <span class="hl-string">&quot;report.csv&quot;</span>, <span class="hl-string">&quot;text/csv&quot;</span>));
+<span class="hl-type">auto</span> r2 = <span class="hl-type">pj</span>::post(<span class="hl-string">&quot;https://httpbin.org/post&quot;</span>, up_opts);</code></pre>
+</div>
+     <h2>5. Status Codes, Cookies, Redirects &amp; Timeouts</h2>
+     <div class="code-block-wrapper">
+  <div class="code-header">
+    <span class="code-lang-tag">C++</span>
+    <button class="copy-btn" aria-label="Copy code">Copy</button>
+  </div>
+  <pre class="code-content"><code><span class="hl-type">pj</span>::<span class="hl-type">RequestOptions</span> opts;
+opts.connect_timeout_ms = <span class="hl-number">3000</span>;
+opts.read_timeout_ms = <span class="hl-number">10000</span>;
+opts.allow_redirects = <span class="hl-keyword">true</span>;
+<span class="hl-type">auto</span> r = <span class="hl-type">pj</span>::get(<span class="hl-string">&quot;https://httpbin.org/redirect/2&quot;</span>, opts);
+r.raise_for_status(); <span class="hl-comment">// Throws pj::HTTPError on 4xx/5xx</span>
+<span class="hl-comment">// r.history contains the 2 intermediate 302 responses</span></code></pre>
+</div>
+     
+      </div>
+      <div class="article-nav-grid"><a href="#overview" class="article-nav-card prev"><span class="article-nav-label">&larr; Previous</span><span class="article-nav-title">Overview &amp; Client Philosophy</span></a><a href="#download" class="article-nav-card next"><span class="article-nav-label">Next &rarr;</span><span class="article-nav-title">Download &amp; Project Integration</span></a></div>
+    </div><div class="doc-article-content" data-doc-id="download" data-category="Getting Started" data-title="Download &amp; Project Integration">
+      <header class="article-header">
+        <span class="article-badge">Getting Started</span>
+        <h1 class="article-title">Download &amp; Project Integration</h1>
+        <p class="article-lead">Step-by-step CMake, FetchContent, direct include, and g++ setup to integrate PeregrineJet into your C++ project.</p>
+        <div class="article-meta">
+          <span>License: Apache-2.0</span>
+          <span>&bull;</span>
+          <span>Header-Only</span>
+        </div>
+      </header>
+      <div class="rich-text">
+        
+     <h2>System Prerequisites</h2>
+     <p>PeregrineJet requires a <strong>C++11</strong> compiler, <strong>OpenSSL</strong>, and <strong>pthreads</strong> (<code>ws2_32</code> on Windows). <strong>zlib</strong> is optional for automatic <code>gzip</code>/<code>deflate</code> decompression.</p>
+     <div class="code-block-wrapper">
+  <div class="code-header">
+    <span class="code-lang-tag">bash</span>
+    <button class="copy-btn" aria-label="Copy code">Copy</button>
+  </div>
+  <pre class="code-content"><code># Ubuntu / Debian
+sudo apt update &amp;&amp; sudo apt install -y g++ cmake libssl-dev zlib1g-dev</code></pre>
+</div>
+
+     <h2>Git Repository Clone &amp; Submodules</h2>
+     <p>Clone the official repository directly from GitHub:</p>
+     <div class="code-block-wrapper">
+  <div class="code-header">
+    <span class="code-lang-tag">bash</span>
+    <button class="copy-btn" aria-label="Copy code">Copy</button>
+  </div>
+  <pre class="code-content"><code># Clone the official PeregrineJet repository
+git clone https://github.com/harshadkanani8/peregrinejet.git
+
+# Alternatively, add as a Git submodule in an existing C++ project:
+git submodule add https://github.com/harshadkanani8/peregrinejet.git external/peregrinejet</code></pre>
+</div>
+
+     <h2>CMake <code>FetchContent</code></h2>
+     <div class="code-block-wrapper">
+  <div class="code-header">
+    <span class="code-lang-tag">cmake</span>
+    <button class="copy-btn" aria-label="Copy code">Copy</button>
+  </div>
+  <pre class="code-content"><code>include(FetchContent)
+FetchContent_Declare(
+    peregrinejet
+    GIT_REPOSITORY https://github.com/harshadkanani8/peregrinejet.git
+    GIT_TAG        main
+)
+set(PEREGRINEJET_BUILD_TESTS OFF CACHE BOOL &quot;&quot; FORCE)
+FetchContent_MakeAvailable(peregrinejet)
+
+add_executable(my_app main.cpp)
+target_link_libraries(my_app PRIVATE peregrinejet::peregrinejet)</code></pre>
+</div>
+
+     <h2>Option 1: CMake <code>add_subdirectory</code> (Recommended)</h2>
+     <p>Copy or submodule <code>peregrinejet/</code> into your project and link <code>peregrinejet::peregrinejet</code>:</p>
+     <div class="code-block-wrapper">
+  <div class="code-header">
+    <span class="code-lang-tag">cmake</span>
+    <button class="copy-btn" aria-label="Copy code">Copy</button>
+  </div>
+  <pre class="code-content"><code>cmake_minimum_required(VERSION 3.14)
+project(MyApp VERSION 1.0.0 LANGUAGES CXX)
+
+set(CMAKE_CXX_STANDARD 11)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+set(CMAKE_CXX_EXTENSIONS OFF)
+
+# Disable PeregrineJet unit tests when embedding as a dependency
+set(PEREGRINEJET_BUILD_TESTS OFF CACHE BOOL &quot;&quot; FORCE)
+
+add_subdirectory(peregrinejet)
+
+add_executable(my_app main.cpp)
+target_link_libraries(my_app PRIVATE peregrinejet::peregrinejet)</code></pre>
+</div>
+
+     <h2>Option 2: Direct Include (Point to <code>peregrinejet/include</code>)</h2>
+     <div class="code-block-wrapper">
+  <div class="code-header">
+    <span class="code-lang-tag">cmake</span>
+    <button class="copy-btn" aria-label="Copy code">Copy</button>
+  </div>
+  <pre class="code-content"><code>cmake_minimum_required(VERSION 3.14)
+project(MyApp LANGUAGES CXX)
+set(CMAKE_CXX_STANDARD 11)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+
+find_package(Threads REQUIRED)
+find_package(OpenSSL REQUIRED)
+find_package(ZLIB QUIET)
+
+add_executable(my_app main.cpp)
+target_include_directories(my_app PRIVATE /path/to/peregrinejet/include)
+target_link_libraries(my_app PRIVATE OpenSSL::SSL OpenSSL::Crypto Threads::Threads)
+
+if(ZLIB_FOUND)
+    target_compile_definitions(my_app PRIVATE PEREGRINEJET_HAS_ZLIB=1)
+    target_link_libraries(my_app PRIVATE ZLIB::ZLIB)
+endif()
+if(WIN32)
+    target_link_libraries(my_app PRIVATE ws2_32)
+endif()</code></pre>
+</div>
+
+     <h2>Option 3: Direct <code>g++</code> / <code>clang++</code> Command</h2>
+     <div class="code-block-wrapper">
+  <div class="code-header">
+    <span class="code-lang-tag">bash</span>
+    <button class="copy-btn" aria-label="Copy code">Copy</button>
+  </div>
+  <pre class="code-content"><code># Linux / macOS
+g++ -std=c++11 -I /path/to/peregrinejet/include main.cpp -lssl -lcrypto -lz -lpthread -DPEREGRINEJET_HAS_ZLIB=1 -o my_app
+
+# Windows (MinGW)
+g++ -std=c++11 -I C:/path/to/peregrinejet/include main.cpp -lssl -lcrypto -lz -lpthread -lws2_32 -DPEREGRINEJET_HAS_ZLIB=1 -o my_app.exe</code></pre>
+</div>
+
+     <div class="callout tip" style="margin-top: 20px;">
+       <div class="callout-content">
+         <strong>Open Source Repository:</strong> Contributions, bug reports, and pull requests are welcomed on
+         GitHub at <a href="https://github.com/harshadkanani8/peregrinejet" target="_blank" rel="noopener"
+           style="color: var(--accent); text-decoration: underline;">https://github.com/harshadkanani8/peregrinejet</a>.
+       </div>
+     </div>
+     
+      </div>
+      <div class="article-nav-grid"><a href="#quickstart" class="article-nav-card prev"><span class="article-nav-label">&larr; Previous</span><span class="article-nav-title">Quickstart (Complete Guide)</span></a><a href="#architecture" class="article-nav-card next"><span class="article-nav-label">Next &rarr;</span><span class="article-nav-title">5-Layer Architecture &amp; Lifecycle</span></a></div>
+    </div><div class="doc-article-content" data-doc-id="architecture" data-category="Getting Started" data-title="5-Layer Architecture &amp; Lifecycle">
+      <header class="article-header">
+        <span class="article-badge">Getting Started</span>
+        <h1 class="article-title">5-Layer Architecture &amp; Lifecycle</h1>
+        <p class="article-lead">End-to-end 10-step request pipeline from Session::request() through PreparedRequest, HTTPAdapter, and HttpResponseParser.</p>
+        <div class="article-meta">
+          <span>License: Apache-2.0</span>
+          <span>&bull;</span>
+          <span>Header-Only</span>
+        </div>
+      </header>
+      <div class="rich-text">
+        
+     <h2>5-Layer Sans-I/O Architecture</h2>
+     <pre><code>Layer 5: api.hpp (get/post/del) + session.hpp (Session, redirects, trust_env)
+   │
+Layer 4: adapter.hpp (BaseAdapter, HTTPAdapter, PooledStreamSource) + pool.hpp
+   │
+Layer 3: auth.hpp (Basic, Bearer, Proxy, Digest) + hooks.hpp (HookRegistry)
+   │
+Layer 2: url.hpp, cookies.hpp, multipart.hpp, request.hpp, response.hpp, wire.hpp
+   │
+Layer 1: common.hpp, structures.hpp, exceptions.hpp, json.hpp, compression.hpp, env.hpp, connection.hpp</code></pre>
+     <h2>10-Step Request Lifecycle</h2>
+     <ol>
+       <li><strong>Session Scope:</strong> Stateless <code>api.hpp</code> opens a scoped <code>Session</code>; persistent <code>Session</code> reuses pool &amp; cookies.</li>
+       <li><strong>Env &amp; Settings Merge:</strong> Merges headers/params/cookies and resolves <code>HTTP_PROXY</code>/<code>NO_PROXY</code>/<code>REQUESTS_CA_BUNDLE</code>/<code>.netrc</code>.</li>
+       <li><strong>7-Step Preparation:</strong> <code>method</code> &rarr; <code>url</code> (IDNA + params) &rarr; <code>headers</code> (CRLF check) &rarr; <code>cookies</code> &rarr; <code>body</code> &rarr; <code>auth</code> &rarr; <code>Content-Length</code>.</li>
+       <li><strong>Adapter Selection:</strong> Longest matching prefix in <code>Session::mount()</code>.</li>
+       <li><strong>ConnectionPool:</strong> <code>borrow(PoolKey)</code> with <code>is_alive()</code> stale check, or <code>TcpTlsConnection::connect()</code> (+ HTTP <code>CONNECT</code> or SOCKS4/4a/5/5h handshake when proxied, then <code>upgrade_to_tls()</code> for HTTPS).</li>
+       <li><strong>Wire Codec:</strong> <code>serialize_request()</code> &rarr; <code>HttpResponseParser</code> (fixed, chunked, HEAD/1xx/204/304, EOF).</li>
+       <li><strong>Auth Hook:</strong> <code>HTTPDigestAuth::on_response()</code> intercepts 401 and retries.</li>
+       <li><strong>Hooks &amp; Cookies:</strong> Dispatches <code>HookRegistry</code> and extracts <code>Set-Cookie</code> into <code>Session::cookies</code>.</li>
+       <li><strong>Redirect Loop:</strong> Follows 301/302/303/307/308, rewrites method/body, strips <code>Authorization</code> on cross-host hops.</li>
+       <li><strong>Body &amp; Pool Return:</strong> Decompresses <code>gzip</code>/<code>deflate</code> and returns keep-alive sockets to <code>ConnectionPool</code>.</li>
+     </ol>
+     
+      </div>
+      <div class="article-nav-grid"><a href="#download" class="article-nav-card prev"><span class="article-nav-label">&larr; Previous</span><span class="article-nav-title">Download &amp; Project Integration</span></a><a href="#module-session" class="article-nav-card next"><span class="article-nav-label">Next &rarr;</span><span class="article-nav-title">Module 01: Session &amp; Top-Level API</span></a></div>
+    </div><div class="doc-article-content" data-doc-id="module-session" data-category="Module Reference" data-title="Module 01: Session &amp; Top-Level API">
+      <header class="article-header">
+        <span class="article-badge">Module Reference</span>
+        <h1 class="article-title">Module 01: Session &amp; Top-Level API</h1>
+        <p class="article-lead">pj::Session persistent state, mount(), prepare_request(), redirect resolution, and stateless api.hpp.</p>
+        <div class="article-meta">
+          <span>License: Apache-2.0</span>
+          <span>&bull;</span>
+          <span>Header-Only</span>
+        </div>
+      </header>
+      <div class="rich-text">
+        
+     <h2>Why Use <code>pj::Session</code> Instead of <code>pj::get()</code>?</h2>
+     <p>Every call to stateless <code>pj::get()</code> or <code>pj::post()</code> creates a temporary <code>Session</code>, opens a new TCP + TLS connection, sends the request, and closes the socket when the function returns. If you make 100 requests to the same API, you pay 100 TCP + TLS handshakes.</p>
+     <p>A <code>pj::Session</code> keeps an internal <code>HTTPAdapter</code> + <code>ConnectionPool</code> alive, so subsequent requests to the same host <strong>reuse the existing TCP/TLS socket</strong> (HTTP/1.1 Keep-Alive), automatically persist <code>CookieJar</code> cookies, and apply shared default headers, query params, and authentication.</p>
+     <div class="callout tip">
+  <div class="callout-icon">💡</div>
+  <div class="callout-content">
+    <strong>Performance Best Practice</strong>
+    <p>Create one <code>pj::Session</code> per worker thread or long-lived service client. Always set <code>timeout_ms</code> (or <code>connect_timeout_ms</code> / <code>read_timeout_ms</code>) in production.</p>
+  </div>
+</div>
+     <h3>Persistent Headers, Params, &amp; Merging Rules</h3>
+     <p>Settings on <code>RequestOptions</code> are merged with <code>Session</code> defaults—request-level values override session-level values for that single call without mutating the session:</p>
+     <div class="code-block-wrapper">
+  <div class="code-header">
+    <span class="code-lang-tag">C++</span>
+    <button class="copy-btn" aria-label="Copy code">Copy</button>
+  </div>
+  <pre class="code-content"><code><span class="hl-type">pj</span>::<span class="hl-type">Session</span> s;
+s.headers.set(<span class="hl-string">&quot;User-Agent&quot;</span>, <span class="hl-string">&quot;MyService/2.0&quot;</span>);
+s.headers.set(<span class="hl-string">&quot;Accept&quot;</span>, <span class="hl-string">&quot;application/json&quot;</span>);
+s.params = {{<span class="hl-string">&quot;api_version&quot;</span>, <span class="hl-string">&quot;2&quot;</span>}};
+s.max_redirects = <span class="hl-number">10</span>;
+s.trust_env = <span class="hl-keyword">true</span>; <span class="hl-comment">// Reads HTTP_PROXY, HTTPS_PROXY, NO_PROXY, REQUESTS_CA_BUNDLE, ~/.netrc</span>
+
+<span class="hl-comment">// Sends: GET /users?api_version=2&amp;active=true with User-Agent + Accept + X-Trace-Id</span>
+<span class="hl-type">pj</span>::<span class="hl-type">RequestOptions</span> opts;
+opts.params = {{<span class="hl-string">&quot;active&quot;</span>, <span class="hl-string">&quot;true&quot;</span>}};
+opts.headers.set(<span class="hl-string">&quot;X-Trace-Id&quot;</span>, <span class="hl-string">&quot;req-99&quot;</span>);
+<span class="hl-type">pj</span>::<span class="hl-type">Response</span> res = s.get(<span class="hl-string">&quot;https://api.example.com/users&quot;</span>, opts);</code></pre>
+</div>
+     <h3>How Redirects &amp; Credential Stripping Work</h3>
+     <p>When a server replies with <code>301</code>, <code>302</code>, <code>303</code>, <code>307</code>, or <code>308</code> and <code>allow_redirects == true</code>:</p>
+     <ul>
+       <li><strong>Method Rewriting:</strong> <code>303</code> (non-HEAD), <code>302</code> (non-HEAD), and <code>301</code> (<code>POST</code>) rewrite the method to <code>GET</code> and purge <code>body</code>, <code>Content-Length</code>, and <code>Content-Type</code>. <code>307</code> and <code>308</code> preserve both method and body.</li>
+       <li><strong>Cross-Host Security (<code>should_strip_auth()</code>):</strong> If a redirect changes the hostname, port (excluding <code>http:80</code> &rarr; <code>https:443</code>), or downgrades <code>https</code> &rarr; <code>http</code>, PeregrineJet automatically strips the <code>Authorization</code> header so credentials are never leaked to third-party domains.</li>
+       <li><strong>History &amp; Inspection:</strong> Intermediate responses are stored in <code>res.history</code> (oldest first). When <code>allow_redirects == false</code>, <code>res.next()</code> returns the prepared next hop without sending it.</li>
+     </ul>
+     <div class="callout security">
+  <div class="callout-icon">🔒</div>
+  <div class="callout-content">
+    <strong>Credential Protection</strong>
+    <p>Never disable <code>should_strip_auth()</code> behavior when calling untrusted URLs—stripping <code>Authorization</code> across hosts prevents token leakage on open redirects.</p>
+  </div>
+</div>
+     
+      </div>
+      <div class="article-nav-grid"><a href="#architecture" class="article-nav-card prev"><span class="article-nav-label">&larr; Previous</span><span class="article-nav-title">5-Layer Architecture &amp; Lifecycle</span></a><a href="#module-reqres" class="article-nav-card next"><span class="article-nav-label">Next &rarr;</span><span class="article-nav-title">Module 02: Request, PreparedRequest &amp; Response</span></a></div>
+    </div><div class="doc-article-content" data-doc-id="module-reqres" data-category="Module Reference" data-title="Module 02: Request, PreparedRequest &amp; Response">
+      <header class="article-header">
+        <span class="article-badge">Module Reference</span>
+        <h1 class="article-title">Module 02: Request, PreparedRequest &amp; Response</h1>
+        <p class="article-lead">Full RequestOptions field reference, two-stage Request preparation, Response decoding, links(), next(), and streaming.</p>
+        <div class="article-meta">
+          <span>License: Apache-2.0</span>
+          <span>&bull;</span>
+          <span>Header-Only</span>
+        </div>
+      </header>
+      <div class="rich-text">
+        
+     <h2><code>RequestOptions</code> Reference</h2>
+     <div class="api-table-filter-bar"><input type="search" class="api-table-filter" placeholder="Filter rows by name, type, or keyword..." aria-label="Filter table"><span class="api-table-count"></span></div><div class="api-table-wrapper"><table class="api-table">
+       <thead><tr><th>Field</th><th>Type</th><th>Default</th><th>Description</th></tr></thead>
+       <tbody>
+         <tr><td><code>params</code></td><td><code>QueryParams</code></td><td><code>{}</code></td><td>URL query parameters</td></tr>
+         <tr><td><code>headers</code></td><td><code>CaseInsensitiveMap</code></td><td><code>{}</code></td><td>Custom request headers (CRLF validated)</td></tr>
+         <tr><td><code>cookies</code></td><td><code>map&lt;string,string&gt;</code></td><td><code>{}</code></td><td>Per-request cookies</td></tr>
+         <tr><td><code>data</code> / <code>form</code> / <code>json</code> / <code>files</code></td><td>various</td><td>empty</td><td>Request body (<code>files</code> &rarr; <code>json</code> &rarr; <code>form</code> &rarr; <code>data</code>)</td></tr>
+         <tr><td><code>timeout_ms</code> / <code>connect_timeout_ms</code> / <code>read_timeout_ms</code></td><td><code>int</code></td><td><code>30000</code> / <code>-1</code></td><td>Timeouts in ms (<code>-1</code> inherits <code>timeout_ms</code>)</td></tr>
+         <tr><td><code>allow_redirects</code> / <code>stream</code></td><td><code>bool</code></td><td><code>true</code> / <code>false</code></td><td>Redirect following and lazy streaming</td></tr>
+         <tr><td><code>verify_ssl</code> / <code>ca_bundle</code> / <code>client_cert</code> / <code>client_key</code></td><td><code>bool</code> / <code>string</code></td><td><code>true</code> / <code>""</code></td><td>TLS verification and mTLS credentials</td></tr>
+         <tr><td><code>proxies</code></td><td><code>map&lt;string,string&gt;</code></td><td><code>{}</code></td><td>Proxy map (<code>http</code>, <code>https</code>, <code>all</code>, <code>no_proxy</code>) supporting <code>http://</code>, <code>https://</code>, <code>socks4://</code>, <code>socks4a://</code>, <code>socks5://</code>, <code>socks5h://</code></td></tr>
+       </tbody>
+     </table></div>
+     <h2><code>Response</code> Methods &amp; Automatic UTF-8 Transcoding</h2>
+     <p><code>Response::body</code> always preserves the raw (decompressed) bytes from the server. When <code>Response::encoding</code> is detected from <code>Content-Type</code> (or overridden manually), <code>Response::text()</code> automatically transcodes <code>ISO-8859-1</code> / <code>latin1</code>, <code>Windows-1252</code> / <code>cp1252</code>, <code>UTF-16LE/BE</code> (with surrogate pairs &amp; BOM), <code>UTF-32LE/BE</code>, <code>UTF-8-SIG</code>, and <code>ASCII</code> to UTF-8 via <code>pj::encoding::to_utf8()</code> with zero external dependencies. <code>Response::json()</code> uses <code>encoding</code> or falls back to <code>Response::guess_json_utf(body)</code>.</p>
+     <div class="code-block-wrapper">
+  <div class="code-header">
+    <span class="code-lang-tag">C++</span>
+    <button class="copy-btn" aria-label="Copy code">Copy</button>
+  </div>
+  <pre class="code-content"><code><span class="hl-type">pj</span>::<span class="hl-type">RequestOptions</span> opts;
+opts.params = {{<span class="hl-string">&quot;page&quot;</span>, <span class="hl-string">&quot;2&quot;</span>}};
+opts.connect_timeout_ms = <span class="hl-number">3000</span>;
+opts.read_timeout_ms = <span class="hl-number">10000</span>;
+<span class="hl-type">pj</span>::<span class="hl-type">Response</span> res = <span class="hl-type">pj</span>::get(<span class="hl-string">&quot;https://api.example.com/items&quot;</span>, opts);
+res.raise_for_status(); <span class="hl-comment">// Throws pj::HTTPError on 4xx/5xx</span>
+<span class="hl-type">pj</span>::<span class="hl-type">Json</span> j = res.json();</code></pre>
+</div>
+     
+      </div>
+      <div class="article-nav-grid"><a href="#module-session" class="article-nav-card prev"><span class="article-nav-label">&larr; Previous</span><span class="article-nav-title">Module 01: Session &amp; Top-Level API</span></a><a href="#module-wire" class="article-nav-card next"><span class="article-nav-label">Next &rarr;</span><span class="article-nav-title">Module 03: Sans-I/O Wire Codec &amp; Compression</span></a></div>
+    </div><div class="doc-article-content" data-doc-id="module-wire" data-category="Module Reference" data-title="Module 03: Sans-I/O Wire Codec &amp; Compression">
+      <header class="article-header">
+        <span class="article-badge">Module Reference</span>
+        <h1 class="article-title">Module 03: Sans-I/O Wire Codec &amp; Compression</h1>
+        <p class="article-lead">serialize_request(), incremental HttpResponseParser (Content-Length &amp; chunked), and zlib gzip/deflate.</p>
+        <div class="article-meta">
+          <span>License: Apache-2.0</span>
+          <span>&bull;</span>
+          <span>Header-Only</span>
+        </div>
+      </header>
+      <div class="rich-text">
+        
+     <h2>How HTTP/1.1 Wire Serialization Works</h2>
+     <p><code>wire::serialize_request(prep, use_full_url_for_proxy)</code> converts a <code>PreparedRequest</code> into exact HTTP/1.1 wire bytes:</p>
+     <ul>
+       <li><strong>Direct or HTTPS Tunnel:</strong> Uses <code>prep.path_url()</code> (e.g. <code>GET /items?page=2 HTTP/1.1</code>).</li>
+       <li><strong>Plain HTTP Proxy:</strong> Uses <code>prep.parsed_url.defrag_auth()</code> (full URL without <code>#fragment</code> or <code>user:pass@</code>).</li>
+       <li>Automatically injects <code>Host: host[:port]</code> if not already present in headers.</li>
+     </ul>
+     <h2>Incremental <code>HttpResponseParser</code> State Machine</h2>
+     <p>Network sockets rarely deliver an entire HTTP response in one <code>recv()</code> call. <code>HttpResponseParser::feed(buf, len)</code> processes arbitrary byte slices incrementally:</p>
+     <ol>
+       <li><strong><code>ParsingHeaders</code>:</strong> Buffers until <code>\r\n\r\n</code>, parses status line + headers into <code>CaseInsensitiveMap</code>, and preserves every <code>Set-Cookie</code> header in <code>raw_set_cookies</code>.</li>
+       <li><strong>Framing Selection:</strong> Checks <code>HEAD</code> / <code>1xx</code> / <code>204</code> / <code>304</code> (no body &rarr; <code>Done</code>), then <code>Transfer-Encoding: chunked</code>, then <code>Content-Length</code>, else reads until EOF.</li>
+       <li><strong><code>chunked</code> Decoding:</strong> Parses hex chunk sizes (ignoring <code>;extensions</code>), collects exact chunk bytes, verifies trailing <code>\r\n</code>, and handles <code>0\r\n\r\n</code> trailers.</li>
+     </ol>
+     <h2>Automatic <code>gzip</code> &amp; <code>deflate</code> Decompression</h2>
+     <p>When built with <code>ZLIB</code> (<code>PEREGRINEJET_HAS_ZLIB=1</code>), <code>Session</code> automatically sends <code>Accept-Encoding: gzip, deflate</code> and <code>compression::decompress_body()</code> inflates compressed payloads transparently before <code>res.text()</code> or <code>res.json()</code> returns.</p>
+     
+      </div>
+      <div class="article-nav-grid"><a href="#module-reqres" class="article-nav-card prev"><span class="article-nav-label">&larr; Previous</span><span class="article-nav-title">Module 02: Request, PreparedRequest &amp; Response</span></a><a href="#module-pool" class="article-nav-card next"><span class="article-nav-label">Next &rarr;</span><span class="article-nav-title">Module 04: ConnectionPool, TLS &amp; Proxies</span></a></div>
+    </div><div class="doc-article-content" data-doc-id="module-pool" data-category="Module Reference" data-title="Module 04: ConnectionPool, TLS &amp; Proxies">
+      <header class="article-header">
+        <span class="article-badge">Module Reference</span>
+        <h1 class="article-title">Module 04: ConnectionPool, TLS &amp; Proxies</h1>
+        <p class="article-lead">Thread-safe ConnectionPool, OpenSSL TLS 1.2/1.3 with SNI &amp; mTLS, HTTP/CONNECT proxies, and SOCKS4/4a/5/5h tunneling.</p>
+        <div class="article-meta">
+          <span>License: Apache-2.0</span>
+          <span>&bull;</span>
+          <span>Header-Only</span>
+        </div>
+      </header>
+      <div class="rich-text">
+        
+     <h2>Thread-Safe Keep-Alive Pooling (<code>ConnectionPool</code>)</h2>
+     <p><code>ConnectionPool</code> stores idle <code>ByteStream</code> sockets in a mutex-protected map keyed by <code>PoolKey</code> (<code>scheme</code>, <code>host/proxy</code>, <code>port</code>, <code>verify_ssl</code>, <code>ca_bundle</code>, <code>client_cert</code>, <code>client_key</code>). A socket opened with <code>verify_ssl=false</code> is <strong>never</strong> reused for a <code>verify_ssl=true</code> request.</p>
+     <p>Before handing out a pooled socket, <code>borrow()</code> runs <code>is_alive()</code> (a zero-timeout <code>poll()</code> + <code>MSG_PEEK</code> check). If the remote server closed the idle connection, it is closed and evicted immediately.</p>
+     <h2>OpenSSL TLS 1.2/1.3, SNI, Hostname Verification &amp; mTLS</h2>
+     <ul>
+       <li><strong>Minimum Protocol:</strong> Enforces <code>TLS1_2_VERSION</code> via <code>SSL_CTX_set_min_proto_version()</code>.</li>
+       <li><strong>SNI:</strong> Always calls <code>SSL_set_tlsext_host_name()</code> so virtual-hosted HTTPS servers and CDNs serve the right certificate.</li>
+       <li><strong>Hostname / IP SAN Verify:</strong> Uses <code>SSL_set1_host()</code> for DNS names and <code>X509_VERIFY_PARAM_set1_ip_asc()</code> for IPv4/IPv6 literals.</li>
+       <li><strong>mTLS:</strong> Pass <code>opts.client_cert</code> and <code>opts.client_key</code> to present client certificates during the TLS handshake.</li>
+     </ul>
+     <h2>HTTP <code>CONNECT</code> &amp; SOCKS4 / SOCKS4a / SOCKS5 / SOCKS5h Tunneling</h2>
+     <ul>
+       <li><strong>HTTP / HTTPS Proxies (default port <code>8080</code>):</strong> Plain <code>http://</code> sends full target URLs (<code>defrag_auth()</code>) with <code>Proxy-Authorization</code>; <code>https://</code> issues <code>CONNECT host:port</code> and calls <code>upgrade_to_tls()</code>.</li>
+       <li><strong>SOCKS4 / SOCKS4a (default port <code>1080</code>):</strong> Sends <code>VN=4, CD=1</code> with IPv4 (or <code>0.0.0.1</code> + domain for <code>socks4a://</code>) and optional user ID; verifies <code>0x5A</code> grant.</li>
+       <li><strong>SOCKS5 / SOCKS5h (default port <code>1080</code>):</strong> Negotiates No-Auth (<code>0x00</code>) or RFC 1929 Username/Password (<code>0x02</code>), sends <code>CMD=CONNECT</code> with IPv4 (<code>0x01</code>), IPv6 (<code>0x04</code>), or remote domain (<code>0x03</code> for <code>socks5h://</code>), sends relative <code>path_url</code> for <code>http://</code>, and runs <code>upgrade_to_tls()</code> for <code>https://</code>.</li>
+     </ul>
+     <div class="callout warning">
+  <div class="callout-icon">⚠️</div>
+  <div class="callout-content">
+    <strong>Never Disable verify_ssl in Production</strong>
+    <p>Setting <code>opts.verify_ssl = false</code> disables certificate and hostname checks, exposing your app to MitM attacks. For internal CAs, pass <code>opts.ca_bundle = "/path/to/ca.pem"</code> instead.</p>
+  </div>
+</div>
+     
+      </div>
+      <div class="article-nav-grid"><a href="#module-wire" class="article-nav-card prev"><span class="article-nav-label">&larr; Previous</span><span class="article-nav-title">Module 03: Sans-I/O Wire Codec &amp; Compression</span></a><a href="#module-cookies" class="article-nav-card next"><span class="article-nav-label">Next &rarr;</span><span class="article-nav-title">Module 05: CookieJar (RFC 6265)</span></a></div>
+    </div><div class="doc-article-content" data-doc-id="module-cookies" data-category="Module Reference" data-title="Module 05: CookieJar (RFC 6265)">
+      <header class="article-header">
+        <span class="article-badge">Module Reference</span>
+        <h1 class="article-title">Module 05: CookieJar (RFC 6265)</h1>
+        <p class="article-lead">Thread-safe CookieJar with Set-Cookie parsing, Domain/Path matching, Secure flag, Max-Age, and Expires HTTP-dates.</p>
+        <div class="article-meta">
+          <span>License: Apache-2.0</span>
+          <span>&bull;</span>
+          <span>Header-Only</span>
+        </div>
+      </header>
+      <div class="rich-text">
+        
+     <h2>RFC 6265 Cookie Management</h2>
+     <p><code>Session::cookies</code> automatically extracts <code>Set-Cookie</code> headers and sends matching <code>Cookie:</code> headers sorted by longest path first.</p>
+     <div class="code-block-wrapper">
+  <div class="code-header">
+    <span class="code-lang-tag">C++</span>
+    <button class="copy-btn" aria-label="Copy code">Copy</button>
+  </div>
+  <pre class="code-content"><code><span class="hl-type">pj</span>::<span class="hl-type">Session</span> s;
+s.cookies.set(<span class="hl-string">&quot;theme&quot;</span>, <span class="hl-string">&quot;dark&quot;</span>, <span class="hl-string">&quot;example.com&quot;</span>, <span class="hl-string">&quot;/&quot;</span>);
+<span class="hl-type">auto</span> res = s.get(<span class="hl-string">&quot;https://example.com/dashboard&quot;</span>);
+<span class="hl-keyword">if</span> (s.cookies.contains(<span class="hl-string">&quot;session_id&quot;</span>)) {
+    <span class="hl-type">std</span>::<span class="hl-type">string</span> sid = s.cookies.get(<span class="hl-string">&quot;session_id&quot;</span>);
+}
+s.cookies.remove(<span class="hl-string">&quot;theme&quot;</span>, <span class="hl-string">&quot;example.com&quot;</span>, <span class="hl-string">&quot;/&quot;</span>);</code></pre>
+</div>
+     
+      </div>
+      <div class="article-nav-grid"><a href="#module-pool" class="article-nav-card prev"><span class="article-nav-label">&larr; Previous</span><span class="article-nav-title">Module 04: ConnectionPool, TLS &amp; Proxies</span></a><a href="#module-auth" class="article-nav-card next"><span class="article-nav-label">Next &rarr;</span><span class="article-nav-title">Module 06: Authentication &amp; Hooks</span></a></div>
+    </div><div class="doc-article-content" data-doc-id="module-auth" data-category="Module Reference" data-title="Module 06: Authentication &amp; Hooks">
+      <header class="article-header">
+        <span class="article-badge">Module Reference</span>
+        <h1 class="article-title">Module 06: Authentication &amp; Hooks</h1>
+        <p class="article-lead">HTTPBasicAuth, BearerAuth, HTTPProxyAuth, HTTPDigestAuth (401 retry), .netrc lookup, and HookRegistry.</p>
+        <div class="article-meta">
+          <span>License: Apache-2.0</span>
+          <span>&bull;</span>
+          <span>Header-Only</span>
+        </div>
+      </header>
+      <div class="rich-text">
+        
+     <h2>Built-In Authentication Handlers</h2>
+     <div class="api-table-filter-bar"><input type="search" class="api-table-filter" placeholder="Filter rows by name, type, or keyword..." aria-label="Filter table"><span class="api-table-count"></span></div><div class="api-table-wrapper"><table class="api-table">
+       <thead><tr><th>Class</th><th>Header / Protocol</th><th>Behavior</th></tr></thead>
+       <tbody>
+         <tr><td><code>HTTPBasicAuth(user, pass)</code></td><td><code>Authorization: Basic &lt;b64&gt;</code></td><td>Base64-encodes <code>user:pass</code> on every request.</td></tr>
+         <tr><td><code>BearerAuth(token)</code></td><td><code>Authorization: Bearer &lt;token&gt;</code></td><td>Attaches JWT / OAuth2 bearer tokens.</td></tr>
+         <tr><td><code>HTTPProxyAuth(user, pass)</code></td><td><code>Proxy-Authorization: Basic &lt;b64&gt;</code></td><td>Authenticates against HTTP proxies.</td></tr>
+         <tr><td><code>HTTPDigestAuth(user, pass)</code></td><td><code>Authorization: Digest ...</code></td><td>Thread-safe; intercepts <code>401 WWW-Authenticate: Digest</code> (MD5, MD5-SESS, SHA, SHA-256, SHA-512), computes challenge response, and retries automatically (works after redirects too).</td></tr>
+       </tbody>
+     </table></div>
+     <h2>Response Hooks (<code>HookRegistry</code>)</h2>
+     <p>Register callbacks via <code>session.hooks.on_response([](pj::Response&amp; r) { ... })</code> to log latency, inspect headers, or enforce custom validation on every response.</p>
+     <div class="code-block-wrapper">
+  <div class="code-header">
+    <span class="code-lang-tag">C++</span>
+    <button class="copy-btn" aria-label="Copy code">Copy</button>
+  </div>
+  <pre class="code-content"><code><span class="hl-type">pj</span>::<span class="hl-type">Session</span> s;
+s.auth = <span class="hl-type">std</span>::make_shared&lt;<span class="hl-type">pj</span>::<span class="hl-type">HTTPDigestAuth</span>&gt;(<span class="hl-string">&quot;alice&quot;</span>, <span class="hl-string">&quot;secret&quot;</span>);
+s.hooks.on_response([](<span class="hl-type">pj</span>::<span class="hl-type">Response</span>&amp; r) {
+    <span class="hl-type">std</span>::cout &lt;&lt; <span class="hl-string">&quot;[&quot;</span> &lt;&lt; r.request.method &lt;&lt; <span class="hl-string">&quot;] &quot;</span> &lt;&lt; r.url
+              &lt;&lt; <span class="hl-string">&quot; -&gt; &quot;</span> &lt;&lt; r.status_code &lt;&lt; <span class="hl-string">&quot; (&quot;</span> &lt;&lt; r.elapsed_ms &lt;&lt; <span class="hl-string">&quot; ms)\n&quot;</span>;
+});</code></pre>
+</div>
+     
+      </div>
+      <div class="article-nav-grid"><a href="#module-cookies" class="article-nav-card prev"><span class="article-nav-label">&larr; Previous</span><span class="article-nav-title">Module 05: CookieJar (RFC 6265)</span></a><a href="#module-json" class="article-nav-card next"><span class="article-nav-label">Next &rarr;</span><span class="article-nav-title">Module 07: Json AST, Url (IDNA) &amp; Multipart</span></a></div>
+    </div><div class="doc-article-content" data-doc-id="module-json" data-category="Module Reference" data-title="Module 07: Json AST, Url (IDNA) &amp; Multipart">
+      <header class="article-header">
+        <span class="article-badge">Module Reference</span>
+        <h1 class="article-title">Module 07: Json AST, Url (IDNA) &amp; Multipart</h1>
+        <p class="article-lead">Recursive-descent Json parser/serializer, RFC 3986 + RFC 3492 Punycode Url parser, and MultipartEncoder.</p>
+        <div class="article-meta">
+          <span>License: Apache-2.0</span>
+          <span>&bull;</span>
+          <span>Header-Only</span>
+        </div>
+      </header>
+      <div class="rich-text">
+        
+     <h2>First-Class JSON, IDNA URLs &amp; File Uploads</h2>
+     <div class="code-block-wrapper">
+  <div class="code-header">
+    <span class="code-lang-tag">C++</span>
+    <button class="copy-btn" aria-label="Copy code">Copy</button>
+  </div>
+  <pre class="code-content"><code><span class="hl-comment">// 1. Build &amp; dump JSON</span>
+<span class="hl-type">pj</span>::<span class="hl-type">Json</span> user = <span class="hl-type">pj</span>::<span class="hl-type">Json</span>::object();
+user[<span class="hl-string">&quot;name&quot;</span>] = <span class="hl-string">&quot;Harshad&quot;</span>;
+user[<span class="hl-string">&quot;roles&quot;</span>] = <span class="hl-type">pj</span>::<span class="hl-type">Json</span>::array();
+user[<span class="hl-string">&quot;roles&quot;</span>].push_back(<span class="hl-string">&quot;admin&quot;</span>);
+<span class="hl-type">std</span>::<span class="hl-type">string</span> raw = user.dump(<span class="hl-number">2</span>);
+
+<span class="hl-comment">// 2. Parse Unicode IDNA URLs (auto-encodes to xn--...)</span>
+<span class="hl-type">pj</span>::<span class="hl-type">Url</span> u = <span class="hl-type">pj</span>::<span class="hl-type">Url</span>::parse(<span class="hl-string">&quot;https://münchen.de/api&quot;</span>);
+
+<span class="hl-comment">// 3. Multipart upload from disk or memory</span>
+<span class="hl-type">pj</span>::<span class="hl-type">RequestOptions</span> up;
+up.form = {{<span class="hl-string">&quot;title&quot;</span>, <span class="hl-string">&quot;Firmware&quot;</span>}};
+up.files.push_back(<span class="hl-type">pj</span>::<span class="hl-type">FormFile</span>::from_disk(<span class="hl-string">&quot;bin&quot;</span>, <span class="hl-string">&quot;firmware.bin&quot;</span>));
+<span class="hl-type">auto</span> res = <span class="hl-type">pj</span>::post(<span class="hl-string">&quot;https://api.example.com/upload&quot;</span>, up);</code></pre>
+</div>
+     
+      </div>
+      <div class="article-nav-grid"><a href="#module-auth" class="article-nav-card prev"><span class="article-nav-label">&larr; Previous</span><span class="article-nav-title">Module 06: Authentication &amp; Hooks</span></a><a href="#guide-rest" class="article-nav-card next"><span class="article-nav-label">Next &rarr;</span><span class="article-nav-title">Guide: REST JSON Client</span></a></div>
+    </div><div class="doc-article-content" data-doc-id="guide-rest" data-category="Feature Guides" data-title="Guide: REST JSON Client">
+      <header class="article-header">
+        <span class="article-badge">Feature Guides</span>
+        <h1 class="article-title">Guide: REST JSON Client</h1>
+        <p class="article-lead">Building clean RESTful JSON API clients with persistent Session, headers, timeouts, and error handling.</p>
+        <div class="article-meta">
+          <span>License: Apache-2.0</span>
+          <span>&bull;</span>
+          <span>Header-Only</span>
+        </div>
+      </header>
+      <div class="rich-text">
+        <div class="code-block-wrapper">
+  <div class="code-header">
+    <span class="code-lang-tag">C++</span>
+    <button class="copy-btn" aria-label="Copy code">Copy</button>
+  </div>
+  <pre class="code-content"><code><span class="hl-type">pj</span>::<span class="hl-type">Session</span> api;
+api.headers.set(<span class="hl-string">&quot;Accept&quot;</span>, <span class="hl-string">&quot;application/json&quot;</span>);
+<span class="hl-type">pj</span>::<span class="hl-type">Json</span> body = <span class="hl-type">pj</span>::<span class="hl-type">Json</span>::object();
+body[<span class="hl-string">&quot;name&quot;</span>] = <span class="hl-string">&quot;PeregrineJet&quot;</span>;
+<span class="hl-type">auto</span> res = api.post(<span class="hl-string">&quot;https://api.example.com/v1/items&quot;</span>, body);
+res.raise_for_status();
+<span class="hl-type">auto</span> created = res.json();</code></pre>
+</div>
+      </div>
+      <div class="article-nav-grid"><a href="#module-json" class="article-nav-card prev"><span class="article-nav-label">&larr; Previous</span><span class="article-nav-title">Module 07: Json AST, Url (IDNA) &amp; Multipart</span></a><a href="#guide-proxies" class="article-nav-card next"><span class="article-nav-label">Next &rarr;</span><span class="article-nav-title">Guide: Proxies, NO_PROXY &amp; mTLS</span></a></div>
+    </div><div class="doc-article-content" data-doc-id="guide-proxies" data-category="Feature Guides" data-title="Guide: Proxies, NO_PROXY &amp; mTLS">
+      <header class="article-header">
+        <span class="article-badge">Feature Guides</span>
+        <h1 class="article-title">Guide: Proxies, NO_PROXY &amp; mTLS</h1>
+        <p class="article-lead">Configuring HTTP/HTTPS CONNECT and SOCKS4/4a/5/5h proxies, CIDR NO_PROXY bypass rules, custom CA bundles, and mTLS client certs.</p>
+        <div class="article-meta">
+          <span>License: Apache-2.0</span>
+          <span>&bull;</span>
+          <span>Header-Only</span>
+        </div>
+      </header>
+      <div class="rich-text">
+        <h2>HTTP / HTTPS <code>CONNECT</code> &amp; SOCKS4/4a/5/5h Proxies</h2>
+        <p>Use <code>opts.proxies</code> (or environment variables <code>HTTP_PROXY</code>, <code>HTTPS_PROXY</code>, <code>ALL_PROXY</code>, <code>NO_PROXY</code> when <code>trust_env == true</code>). <code>socks5h://</code> and <code>socks4a://</code> forward hostnames to the proxy for remote DNS resolution, while <code>socks5://</code> and <code>socks4://</code> resolve locally when possible. Failures during handshake or RFC 1929 authentication throw <code>pj::ProxyError</code>.</p>
+        <div class="code-block-wrapper">
+  <div class="code-header">
+    <span class="code-lang-tag">C++</span>
+    <button class="copy-btn" aria-label="Copy code">Copy</button>
+  </div>
+  <pre class="code-content"><code><span class="hl-type">pj</span>::<span class="hl-type">RequestOptions</span> opts;
+<span class="hl-comment">// HTTP/HTTPS CONNECT proxy</span>
+opts.proxies[<span class="hl-string">&quot;https&quot;</span>] = <span class="hl-string">&quot;http://user:pass@proxy.local:8080&quot;</span>;
+opts.proxies[<span class="hl-string">&quot;no_proxy&quot;</span>] = <span class="hl-string">&quot;localhost,127.0.0.1,10.0.0.0/8&quot;</span>;
+
+<span class="hl-comment">// Or SOCKS5h (remote DNS + RFC 1929 auth) / SOCKS4a</span>
+opts.proxies[<span class="hl-string">&quot;http&quot;</span>]  = <span class="hl-string">&quot;socks5h://alice:s3cr3t@127.0.0.1:1080&quot;</span>;
+<span class="hl-comment">// opts.proxies["all"] = "socks4a://bob@127.0.0.1:1080";</span>
+
+opts.ca_bundle = <span class="hl-string">&quot;/etc/ssl/certs/internal-ca.pem&quot;</span>;
+opts.client_cert = <span class="hl-string">&quot;/etc/certs/client.crt&quot;</span>;
+opts.client_key = <span class="hl-string">&quot;/etc/certs/client.key&quot;</span>;</code></pre>
+</div>
+      </div>
+      <div class="article-nav-grid"><a href="#guide-rest" class="article-nav-card prev"><span class="article-nav-label">&larr; Previous</span><span class="article-nav-title">Guide: REST JSON Client</span></a><a href="#guide-streaming" class="article-nav-card next"><span class="article-nav-label">Next &rarr;</span><span class="article-nav-title">Guide: Streaming &amp; Unit Testing (MockAdapter)</span></a></div>
+    </div><div class="doc-article-content" data-doc-id="guide-streaming" data-category="Feature Guides" data-title="Guide: Streaming &amp; Unit Testing (MockAdapter)">
+      <header class="article-header">
+        <span class="article-badge">Feature Guides</span>
+        <h1 class="article-title">Guide: Streaming &amp; Unit Testing (MockAdapter)</h1>
+        <p class="article-lead">Lazy chunked streaming with iter_lines() and socket-free unit testing via BaseAdapter.</p>
+        <div class="article-meta">
+          <span>License: Apache-2.0</span>
+          <span>&bull;</span>
+          <span>Header-Only</span>
+        </div>
+      </header>
+      <div class="rich-text">
+        <div class="code-block-wrapper">
+  <div class="code-header">
+    <span class="code-lang-tag">C++</span>
+    <button class="copy-btn" aria-label="Copy code">Copy</button>
+  </div>
+  <pre class="code-content"><code><span class="hl-type">pj</span>::<span class="hl-type">RequestOptions</span> opts;
+opts.stream = <span class="hl-keyword">true</span>;
+<span class="hl-type">pj</span>::<span class="hl-type">Response</span> r = session.get(<span class="hl-string">&quot;https://httpbin.org/stream/10&quot;</span>, opts);
+r.iter_lines([](<span class="hl-keyword">const</span> <span class="hl-type">std</span>::<span class="hl-type">string</span>&amp; line) -&gt; <span class="hl-type">bool</span> {
+    <span class="hl-type">std</span>::cout &lt;&lt; line &lt;&lt; <span class="hl-string">&quot;\n&quot;</span>;
+    <span class="hl-keyword">return</span> <span class="hl-keyword">true</span>;
+});</code></pre>
+</div>
+      </div>
+      <div class="article-nav-grid"><a href="#guide-proxies" class="article-nav-card prev"><span class="article-nav-label">&larr; Previous</span><span class="article-nav-title">Guide: Proxies, NO_PROXY &amp; mTLS</span></a><a href="#guide-advanced" class="article-nav-card next"><span class="article-nav-label">Next &rarr;</span><span class="article-nav-title">Advanced Usage (PreparedRequests, Retries, Custom Verbs)</span></a></div>
+    </div><div class="doc-article-content" data-doc-id="guide-advanced" data-category="Feature Guides" data-title="Advanced Usage (PreparedRequests, Retries, Custom Verbs)">
+      <header class="article-header">
+        <span class="article-badge">Feature Guides</span>
+        <h1 class="article-title">Advanced Usage (PreparedRequests, Retries, Custom Verbs)</h1>
+        <p class="article-lead">PreparedRequest inspection/signing, automatic retries, custom HTTP verbs, Link headers, and Transport Adapters.</p>
+        <div class="article-meta">
+          <span>License: Apache-2.0</span>
+          <span>&bull;</span>
+          <span>Header-Only</span>
+        </div>
+      </header>
+      <div class="rich-text">
+        
+     <h2>PreparedRequest Workflow (Inspect or Sign Before Sending)</h2>
+     <div class="code-block-wrapper">
+  <div class="code-header">
+    <span class="code-lang-tag">C++</span>
+    <button class="copy-btn" aria-label="Copy code">Copy</button>
+  </div>
+  <pre class="code-content"><code><span class="hl-type">pj</span>::<span class="hl-type">Session</span> s;
+<span class="hl-type">pj</span>::<span class="hl-type">Request</span> req;
+req.method = <span class="hl-string">&quot;POST&quot;</span>;
+req.url = <span class="hl-string">&quot;https://api.example.com/signed&quot;</span>;
+req.data = <span class="hl-string">&quot;payload&quot;</span>;
+
+<span class="hl-type">pj</span>::<span class="hl-type">PreparedRequest</span> prep = s.prepare_request(req);
+<span class="hl-comment">// Inspect or sign prep.headers / prep.body before sending:</span>
+prep.headers.set(<span class="hl-string">&quot;X-Signature&quot;</span>, <span class="hl-string">&quot;hmac-sha256-value&quot;</span>);
+<span class="hl-type">pj</span>::<span class="hl-type">Response</span> res = s.send(prep);</code></pre>
+</div>
+     <h2>Transport Adapters &amp; Automatic Retries</h2>
+     <div class="code-block-wrapper">
+  <div class="code-header">
+    <span class="code-lang-tag">C++</span>
+    <button class="copy-btn" aria-label="Copy code">Copy</button>
+  </div>
+  <pre class="code-content"><code><span class="hl-type">auto</span> adapter = <span class="hl-type">std</span>::make_shared&lt;<span class="hl-type">pj</span>::<span class="hl-type">HTTPAdapter</span>&gt;(<span class="hl-comment">/*pool_connections=*/</span><span class="hl-number">16</span>, <span class="hl-comment">/*pool_maxsize=*/</span><span class="hl-number">32</span>, <span class="hl-comment">/*max_retries=*/</span><span class="hl-number">3</span>);
+<span class="hl-type">pj</span>::<span class="hl-type">Session</span> s;
+s.mount(<span class="hl-string">&quot;https://&quot;</span>, adapter);
+s.mount(<span class="hl-string">&quot;http://&quot;</span>, adapter);</code></pre>
+</div>
+     <h2>Custom HTTP Verbs &amp; Link Headers</h2>
+     <div class="code-block-wrapper">
+  <div class="code-header">
+    <span class="code-lang-tag">C++</span>
+    <button class="copy-btn" aria-label="Copy code">Copy</button>
+  </div>
+  <pre class="code-content"><code><span class="hl-type">auto</span> r1 = <span class="hl-type">pj</span>::request(<span class="hl-string">&quot;MKCOL&quot;</span>, <span class="hl-string">&quot;https://webdav.example.com/newdir&quot;</span>);
+<span class="hl-type">auto</span> r2 = <span class="hl-type">pj</span>::get(<span class="hl-string">&quot;https://api.github.com/users/octocat/repos&quot;</span>);
+<span class="hl-type">auto</span> links = r2.links();
+<span class="hl-keyword">if</span> (links.count(<span class="hl-string">&quot;next&quot;</span>)) {
+    <span class="hl-type">std</span>::<span class="hl-type">string</span> next_url = links[<span class="hl-string">&quot;next&quot;</span>][<span class="hl-string">&quot;url&quot;</span>];
+}</code></pre>
+</div>
+     
+      </div>
+      <div class="article-nav-grid"><a href="#guide-streaming" class="article-nav-card prev"><span class="article-nav-label">&larr; Previous</span><span class="article-nav-title">Guide: Streaming &amp; Unit Testing (MockAdapter)</span></a><a href="#guide-auth" class="article-nav-card next"><span class="article-nav-label">Next &rarr;</span><span class="article-nav-title">Authentication Guide (Basic, .netrc, Digest, Bearer, Custom)</span></a></div>
+    </div><div class="doc-article-content" data-doc-id="guide-auth" data-category="Feature Guides" data-title="Authentication Guide (Basic, .netrc, Digest, Bearer, Custom)">
+      <header class="article-header">
+        <span class="article-badge">Feature Guides</span>
+        <h1 class="article-title">Authentication Guide (Basic, .netrc, Digest, Bearer, Custom)</h1>
+        <p class="article-lead">Complete authentication guide covering HTTPBasicAuth, ~/.netrc, HTTPDigestAuth, BearerAuth, and custom AuthBase.</p>
+        <div class="article-meta">
+          <span>License: Apache-2.0</span>
+          <span>&bull;</span>
+          <span>Header-Only</span>
+        </div>
+      </header>
+      <div class="rich-text">
+        
+     <h2>1. Basic, Bearer &amp; .netrc Authentication</h2>
+     <div class="code-block-wrapper">
+  <div class="code-header">
+    <span class="code-lang-tag">C++</span>
+    <button class="copy-btn" aria-label="Copy code">Copy</button>
+  </div>
+  <pre class="code-content"><code><span class="hl-type">pj</span>::<span class="hl-type">Session</span> s;
+s.auth = <span class="hl-type">std</span>::make_shared&lt;<span class="hl-type">pj</span>::<span class="hl-type">HTTPBasicAuth</span>&gt;(<span class="hl-string">&quot;user&quot;</span>, <span class="hl-string">&quot;pass&quot;</span>);
+<span class="hl-comment">// Or Bearer / OAuth2 token:</span>
+s.auth = <span class="hl-type">std</span>::make_shared&lt;<span class="hl-type">pj</span>::<span class="hl-type">BearerAuth</span>&gt;(<span class="hl-string">&quot;my-oauth2-token&quot;</span>);
+<span class="hl-comment">// If s.auth is null and s.trust_env == true, ~/.netrc ($NETRC) is used automatically.</span></code></pre>
+</div>
+     <h2>2. HTTP Digest Authentication (401 Challenge-Response)</h2>
+     <div class="code-block-wrapper">
+  <div class="code-header">
+    <span class="code-lang-tag">C++</span>
+    <button class="copy-btn" aria-label="Copy code">Copy</button>
+  </div>
+  <pre class="code-content"><code><span class="hl-type">pj</span>::<span class="hl-type">Session</span> s;
+s.auth = <span class="hl-type">std</span>::make_shared&lt;<span class="hl-type">pj</span>::<span class="hl-type">HTTPDigestAuth</span>&gt;(<span class="hl-string">&quot;Mufasa&quot;</span>, <span class="hl-string">&quot;Circle Of Life&quot;</span>);
+<span class="hl-type">auto</span> res = s.get(<span class="hl-string">&quot;https://httpbin.org/digest-auth/auth/Mufasa/Circle%20Of%20Life&quot;</span>);</code></pre>
+</div>
+     <h2>3. Custom Authentication (Subclassing AuthBase)</h2>
+     <div class="code-block-wrapper">
+  <div class="code-header">
+    <span class="code-lang-tag">C++</span>
+    <button class="copy-btn" aria-label="Copy code">Copy</button>
+  </div>
+  <pre class="code-content"><code><span class="hl-keyword">class</span> <span class="hl-type">ApiKeyAuth</span> : <span class="hl-keyword">public</span> <span class="hl-type">pj</span>::<span class="hl-type">AuthBase</span> {
+<span class="hl-keyword">public</span>:
+    <span class="hl-keyword">explicit</span> <span class="hl-type">ApiKeyAuth</span>(<span class="hl-type">std</span>::<span class="hl-type">string</span> key) : key_(<span class="hl-type">std</span>::move(key)) {}
+    <span class="hl-type">void</span> apply(<span class="hl-type">pj</span>::<span class="hl-type">PreparedRequest</span>&amp; req) <span class="hl-keyword">override</span> {
+        req.headers.set(<span class="hl-string">&quot;X-API-Key&quot;</span>, key_);
+    }
+<span class="hl-keyword">private</span>:
+    <span class="hl-type">std</span>::<span class="hl-type">string</span> key_;
+};</code></pre>
+</div>
+     
+      </div>
+      <div class="article-nav-grid"><a href="#guide-advanced" class="article-nav-card prev"><span class="article-nav-label">&larr; Previous</span><span class="article-nav-title">Advanced Usage (PreparedRequests, Retries, Custom Verbs)</span></a><a href="#examples-hub" class="article-nav-card next"><span class="article-nav-label">Next &rarr;</span><span class="article-nav-title">Examples Overview</span></a></div>
+    </div><div class="doc-article-content" data-doc-id="examples-hub" data-category="Examples" data-title="Examples Overview">
+      <header class="article-header">
+        <span class="article-badge">Examples</span>
+        <h1 class="article-title">Examples Overview</h1>
+        <p class="article-lead">Five standalone compiling example applications in examples/01..05.</p>
+        <div class="article-meta">
+          <span>License: Apache-2.0</span>
+          <span>&bull;</span>
+          <span>Header-Only</span>
+        </div>
+      </header>
+      <div class="rich-text">
+        
+     <h2>Build All Examples</h2>
+     <div class="code-block-wrapper">
+  <div class="code-header">
+    <span class="code-lang-tag">bash</span>
+    <button class="copy-btn" aria-label="Copy code">Copy</button>
+  </div>
+  <pre class="code-content"><code>cmake -B build_examples -S examples &amp;&amp; cmake --build build_examples</code></pre>
+</div>
+     <ul>
+       <li><a href="#example-hello">01. Hello GET</a></li>
+       <li><a href="#example-rest">02. JSON REST Client</a></li>
+       <li><a href="#example-sessions">03. Sessions &amp; Cookies</a></li>
+       <li><a href="#example-auth">04. Auth &amp; Response Hooks</a></li>
+       <li><a href="#example-uploads">05. Streaming &amp; Multipart Uploads</a></li>
+     </ul>
+     
+      </div>
+      <div class="article-nav-grid"><a href="#guide-auth" class="article-nav-card prev"><span class="article-nav-label">&larr; Previous</span><span class="article-nav-title">Authentication Guide (Basic, .netrc, Digest, Bearer, Custom)</span></a><a href="#example-hello" class="article-nav-card next"><span class="article-nav-label">Next &rarr;</span><span class="article-nav-title">Example 01: Hello GET</span></a></div>
+    </div><div class="doc-article-content" data-doc-id="example-hello" data-category="Examples" data-title="Example 01: Hello GET">
+      <header class="article-header">
+        <span class="article-badge">Examples</span>
+        <h1 class="article-title">Example 01: Hello GET</h1>
+        <p class="article-lead">Stateless pj::get() with query parameters, timeouts, and raise_for_status().</p>
+        <div class="article-meta">
+          <span>License: Apache-2.0</span>
+          <span>&bull;</span>
+          <span>Header-Only</span>
+        </div>
+      </header>
+      <div class="rich-text">
+        <div class="code-block-wrapper">
+  <div class="code-header">
+    <span class="code-lang-tag">C++</span>
+    <button class="copy-btn" aria-label="Copy code">Copy</button>
+  </div>
+  <pre class="code-content"><code><span class="hl-preprocessor">#include</span><span class="hl-string"> &lt;iostream&gt;</span>
+<span class="hl-preprocessor">#include</span><span class="hl-string"> &quot;peregrinejet/peregrinejet.hpp&quot;</span>
+
+<span class="hl-type">int</span> main() {
+    <span class="hl-type">std</span>::cout &lt;&lt; <span class="hl-string">&quot;PeregrineJet v&quot;</span> &lt;&lt; <span class="hl-type">pj</span>::version() &lt;&lt; <span class="hl-string">&quot;\n&quot;</span>;
+
+    <span class="hl-keyword">try</span> {
+        <span class="hl-type">pj</span>::<span class="hl-type">RequestOptions</span> opts;
+        opts.params = {{<span class="hl-string">&quot;source&quot;</span>, <span class="hl-string">&quot;peregrinejet&quot;</span>}};
+        opts.timeout_ms = <span class="hl-number">5000</span>;
+
+        <span class="hl-type">pj</span>::<span class="hl-type">Response</span> res = <span class="hl-type">pj</span>::get(<span class="hl-string">&quot;https://httpbin.org/get&quot;</span>, opts);
+        res.raise_for_status();
+
+        <span class="hl-type">std</span>::cout &lt;&lt; <span class="hl-string">&quot;Status: &quot;</span> &lt;&lt; res.status_code &lt;&lt; <span class="hl-string">&quot; (&quot;</span> &lt;&lt; res.elapsed_ms &lt;&lt; <span class="hl-string">&quot; ms)\n&quot;</span>;
+        <span class="hl-type">std</span>::cout &lt;&lt; <span class="hl-string">&quot;Body:\n&quot;</span> &lt;&lt; res.text() &lt;&lt; <span class="hl-string">&quot;\n&quot;</span>;
+    } <span class="hl-keyword">catch</span> (<span class="hl-keyword">const</span> <span class="hl-type">pj</span>::<span class="hl-type">RequestException</span>&amp; ex) {
+        <span class="hl-type">std</span>::cerr &lt;&lt; <span class="hl-string">&quot;Request failed: &quot;</span> &lt;&lt; ex.what() &lt;&lt; <span class="hl-string">&quot;\n&quot;</span>;
+        <span class="hl-keyword">return</span> <span class="hl-number">1</span>;
+    }
+    <span class="hl-keyword">return</span> <span class="hl-number">0</span>;
+}</code></pre>
+</div>
+      </div>
+      <div class="article-nav-grid"><a href="#examples-hub" class="article-nav-card prev"><span class="article-nav-label">&larr; Previous</span><span class="article-nav-title">Examples Overview</span></a><a href="#example-rest" class="article-nav-card next"><span class="article-nav-label">Next &rarr;</span><span class="article-nav-title">Example 02: JSON REST Client</span></a></div>
+    </div><div class="doc-article-content" data-doc-id="example-rest" data-category="Examples" data-title="Example 02: JSON REST Client">
+      <header class="article-header">
+        <span class="article-badge">Examples</span>
+        <h1 class="article-title">Example 02: JSON REST Client</h1>
+        <p class="article-lead">Posting a Json object payload and parsing echoed JSON.</p>
+        <div class="article-meta">
+          <span>License: Apache-2.0</span>
+          <span>&bull;</span>
+          <span>Header-Only</span>
+        </div>
+      </header>
+      <div class="rich-text">
+        <div class="code-block-wrapper">
+  <div class="code-header">
+    <span class="code-lang-tag">C++</span>
+    <button class="copy-btn" aria-label="Copy code">Copy</button>
+  </div>
+  <pre class="code-content"><code><span class="hl-preprocessor">#include</span><span class="hl-string"> &lt;iostream&gt;</span>
+<span class="hl-preprocessor">#include</span><span class="hl-string"> &quot;peregrinejet/peregrinejet.hpp&quot;</span>
+
+<span class="hl-type">int</span> main() {
+    <span class="hl-keyword">try</span> {
+        <span class="hl-type">pj</span>::<span class="hl-type">Json</span> payload = <span class="hl-type">pj</span>::<span class="hl-type">Json</span>::object();
+        payload[<span class="hl-string">&quot;project&quot;</span>] = <span class="hl-string">&quot;PeregrineJet&quot;</span>;
+        payload[<span class="hl-string">&quot;language&quot;</span>] = <span class="hl-string">&quot;C++11&quot;</span>;
+        payload[<span class="hl-string">&quot;features&quot;</span>] = <span class="hl-type">pj</span>::<span class="hl-type">Json</span>::array();
+        payload[<span class="hl-string">&quot;features&quot;</span>].push_back(<span class="hl-string">&quot;Header-Only&quot;</span>);
+        payload[<span class="hl-string">&quot;features&quot;</span>].push_back(<span class="hl-string">&quot;Connection-Pooling&quot;</span>);
+
+        <span class="hl-type">pj</span>::<span class="hl-type">RequestOptions</span> opts;
+        opts.timeout_ms = <span class="hl-number">5000</span>;
+
+        <span class="hl-type">pj</span>::<span class="hl-type">Response</span> res = <span class="hl-type">pj</span>::post(<span class="hl-string">&quot;https://httpbin.org/post&quot;</span>, payload, opts);
+        res.raise_for_status();
+
+        <span class="hl-type">pj</span>::<span class="hl-type">Json</span> body = res.json();
+        <span class="hl-type">std</span>::cout &lt;&lt; <span class="hl-string">&quot;Echoed JSON:\n&quot;</span> &lt;&lt; body[<span class="hl-string">&quot;json&quot;</span>].dump(<span class="hl-number">2</span>) &lt;&lt; <span class="hl-string">&quot;\n&quot;</span>;
+    } <span class="hl-keyword">catch</span> (<span class="hl-keyword">const</span> <span class="hl-type">pj</span>::<span class="hl-type">RequestException</span>&amp; ex) {
+        <span class="hl-type">std</span>::cerr &lt;&lt; <span class="hl-string">&quot;REST error: &quot;</span> &lt;&lt; ex.what() &lt;&lt; <span class="hl-string">&quot;\n&quot;</span>;
+        <span class="hl-keyword">return</span> <span class="hl-number">1</span>;
+    }
+    <span class="hl-keyword">return</span> <span class="hl-number">0</span>;
+}</code></pre>
+</div>
+      </div>
+      <div class="article-nav-grid"><a href="#example-hello" class="article-nav-card prev"><span class="article-nav-label">&larr; Previous</span><span class="article-nav-title">Example 01: Hello GET</span></a><a href="#example-sessions" class="article-nav-card next"><span class="article-nav-label">Next &rarr;</span><span class="article-nav-title">Example 03: Sessions &amp; Cookies</span></a></div>
+    </div><div class="doc-article-content" data-doc-id="example-sessions" data-category="Examples" data-title="Example 03: Sessions &amp; Cookies">
+      <header class="article-header">
+        <span class="article-badge">Examples</span>
+        <h1 class="article-title">Example 03: Sessions &amp; Cookies</h1>
+        <p class="article-lead">Automatic cookie extraction across redirects using pj::Session.</p>
+        <div class="article-meta">
+          <span>License: Apache-2.0</span>
+          <span>&bull;</span>
+          <span>Header-Only</span>
+        </div>
+      </header>
+      <div class="rich-text">
+        <div class="code-block-wrapper">
+  <div class="code-header">
+    <span class="code-lang-tag">C++</span>
+    <button class="copy-btn" aria-label="Copy code">Copy</button>
+  </div>
+  <pre class="code-content"><code><span class="hl-preprocessor">#include</span><span class="hl-string"> &lt;iostream&gt;</span>
+<span class="hl-preprocessor">#include</span><span class="hl-string"> &quot;peregrinejet/peregrinejet.hpp&quot;</span>
+
+<span class="hl-type">int</span> main() {
+    <span class="hl-type">pj</span>::<span class="hl-type">Session</span> session;
+    session.headers.set(<span class="hl-string">&quot;X-Client-App&quot;</span>, <span class="hl-string">&quot;PeregrineJet-Demo&quot;</span>);
+
+    <span class="hl-keyword">try</span> {
+        <span class="hl-comment">// 1. Set a cookie via server response (follows redirect automatically)</span>
+        <span class="hl-type">pj</span>::<span class="hl-type">Response</span> r1 = session.get(<span class="hl-string">&quot;https://httpbin.org/cookies/set/session_token/abc123&quot;</span>);
+        r1.raise_for_status();
+
+        <span class="hl-comment">// 2. Cookie persists on subsequent requests in the same Session</span>
+        <span class="hl-type">pj</span>::<span class="hl-type">Response</span> r2 = session.get(<span class="hl-string">&quot;https://httpbin.org/cookies&quot;</span>);
+        r2.raise_for_status();
+
+        <span class="hl-type">std</span>::cout &lt;&lt; <span class="hl-string">&quot;Session cookies: &quot;</span> &lt;&lt; r2.json()[<span class="hl-string">&quot;cookies&quot;</span>].dump(<span class="hl-number">2</span>) &lt;&lt; <span class="hl-string">&quot;\n&quot;</span>;
+    } <span class="hl-keyword">catch</span> (<span class="hl-keyword">const</span> <span class="hl-type">pj</span>::<span class="hl-type">RequestException</span>&amp; ex) {
+        <span class="hl-type">std</span>::cerr &lt;&lt; <span class="hl-string">&quot;Session error: &quot;</span> &lt;&lt; ex.what() &lt;&lt; <span class="hl-string">&quot;\n&quot;</span>;
+        <span class="hl-keyword">return</span> <span class="hl-number">1</span>;
+    }
+    <span class="hl-keyword">return</span> <span class="hl-number">0</span>;
+}</code></pre>
+</div>
+      </div>
+      <div class="article-nav-grid"><a href="#example-rest" class="article-nav-card prev"><span class="article-nav-label">&larr; Previous</span><span class="article-nav-title">Example 02: JSON REST Client</span></a><a href="#example-auth" class="article-nav-card next"><span class="article-nav-label">Next &rarr;</span><span class="article-nav-title">Example 04: Auth &amp; Response Hooks</span></a></div>
+    </div><div class="doc-article-content" data-doc-id="example-auth" data-category="Examples" data-title="Example 04: Auth &amp; Response Hooks">
+      <header class="article-header">
+        <span class="article-badge">Examples</span>
+        <h1 class="article-title">Example 04: Auth &amp; Response Hooks</h1>
+        <p class="article-lead">BearerAuth and Session::hooks.on_response() telemetry logging.</p>
+        <div class="article-meta">
+          <span>License: Apache-2.0</span>
+          <span>&bull;</span>
+          <span>Header-Only</span>
+        </div>
+      </header>
+      <div class="rich-text">
+        <div class="code-block-wrapper">
+  <div class="code-header">
+    <span class="code-lang-tag">C++</span>
+    <button class="copy-btn" aria-label="Copy code">Copy</button>
+  </div>
+  <pre class="code-content"><code><span class="hl-preprocessor">#include</span><span class="hl-string"> &lt;iostream&gt;</span>
+<span class="hl-preprocessor">#include</span><span class="hl-string"> &lt;memory&gt;</span>
+<span class="hl-preprocessor">#include</span><span class="hl-string"> &quot;peregrinejet/peregrinejet.hpp&quot;</span>
+
+<span class="hl-type">int</span> main() {
+    <span class="hl-type">pj</span>::<span class="hl-type">Session</span> session;
+    session.auth = <span class="hl-type">std</span>::make_shared&lt;<span class="hl-type">pj</span>::<span class="hl-type">BearerAuth</span>&gt;(<span class="hl-string">&quot;demo-jwt-token&quot;</span>);
+
+    session.hooks.on_response([](<span class="hl-type">pj</span>::<span class="hl-type">Response</span>&amp; r) {
+        <span class="hl-type">std</span>::cout &lt;&lt; <span class="hl-string">&quot;[Hook] &quot;</span> &lt;&lt; r.request.method &lt;&lt; <span class="hl-string">&quot; &quot;</span> &lt;&lt; r.url
+                  &lt;&lt; <span class="hl-string">&quot; -&gt; &quot;</span> &lt;&lt; r.status_code &lt;&lt; <span class="hl-string">&quot; (&quot;</span> &lt;&lt; r.elapsed_ms &lt;&lt; <span class="hl-string">&quot; ms)\n&quot;</span>;
+    });
+
+    <span class="hl-keyword">try</span> {
+        <span class="hl-type">pj</span>::<span class="hl-type">Response</span> res = session.get(<span class="hl-string">&quot;https://httpbin.org/bearer&quot;</span>);
+        res.raise_for_status();
+        <span class="hl-type">std</span>::cout &lt;&lt; <span class="hl-string">&quot;Authenticated: &quot;</span> &lt;&lt; res.json()[<span class="hl-string">&quot;authenticated&quot;</span>].as_bool() &lt;&lt; <span class="hl-string">&quot;\n&quot;</span>;
+    } <span class="hl-keyword">catch</span> (<span class="hl-keyword">const</span> <span class="hl-type">pj</span>::<span class="hl-type">RequestException</span>&amp; ex) {
+        <span class="hl-type">std</span>::cerr &lt;&lt; <span class="hl-string">&quot;Auth error: &quot;</span> &lt;&lt; ex.what() &lt;&lt; <span class="hl-string">&quot;\n&quot;</span>;
+        <span class="hl-keyword">return</span> <span class="hl-number">1</span>;
+    }
+    <span class="hl-keyword">return</span> <span class="hl-number">0</span>;
+}</code></pre>
+</div>
+      </div>
+      <div class="article-nav-grid"><a href="#example-sessions" class="article-nav-card prev"><span class="article-nav-label">&larr; Previous</span><span class="article-nav-title">Example 03: Sessions &amp; Cookies</span></a><a href="#example-uploads" class="article-nav-card next"><span class="article-nav-label">Next &rarr;</span><span class="article-nav-title">Example 05: Streaming &amp; Multipart Uploads</span></a></div>
+    </div><div class="doc-article-content" data-doc-id="example-uploads" data-category="Examples" data-title="Example 05: Streaming &amp; Multipart Uploads">
+      <header class="article-header">
+        <span class="article-badge">Examples</span>
+        <h1 class="article-title">Example 05: Streaming &amp; Multipart Uploads</h1>
+        <p class="article-lead">Line-by-line streaming with iter_lines() and FormFile multipart upload.</p>
+        <div class="article-meta">
+          <span>License: Apache-2.0</span>
+          <span>&bull;</span>
+          <span>Header-Only</span>
+        </div>
+      </header>
+      <div class="rich-text">
+        <div class="code-block-wrapper">
+  <div class="code-header">
+    <span class="code-lang-tag">C++</span>
+    <button class="copy-btn" aria-label="Copy code">Copy</button>
+  </div>
+  <pre class="code-content"><code><span class="hl-preprocessor">#include</span><span class="hl-string"> &lt;iostream&gt;</span>
+<span class="hl-preprocessor">#include</span><span class="hl-string"> &quot;peregrinejet/peregrinejet.hpp&quot;</span>
+
+<span class="hl-type">int</span> main() {
+    <span class="hl-type">pj</span>::<span class="hl-type">Session</span> session;
+
+    <span class="hl-keyword">try</span> {
+        <span class="hl-comment">// 1. Streaming line-by-line</span>
+        <span class="hl-type">pj</span>::<span class="hl-type">RequestOptions</span> stream_opts;
+        stream_opts.stream = <span class="hl-keyword">true</span>;
+        <span class="hl-type">pj</span>::<span class="hl-type">Response</span> stream_res = session.get(<span class="hl-string">&quot;https://httpbin.org/stream/5&quot;</span>, stream_opts);
+        stream_res.raise_for_status();
+
+        <span class="hl-type">int</span> count = <span class="hl-number">0</span>;
+        stream_res.iter_lines([&amp;](<span class="hl-keyword">const</span> <span class="hl-type">std</span>::<span class="hl-type">string</span>&amp; line) -&gt; <span class="hl-type">bool</span> {
+            <span class="hl-keyword">if</span> (!line.empty()) {
+                <span class="hl-type">std</span>::cout &lt;&lt; <span class="hl-string">&quot;[Line &quot;</span> &lt;&lt; ++count &lt;&lt; <span class="hl-string">&quot;] &quot;</span> &lt;&lt; line &lt;&lt; <span class="hl-string">&quot;\n&quot;</span>;
+            }
+            <span class="hl-keyword">return</span> <span class="hl-keyword">true</span>;
+        });
+
+        <span class="hl-comment">// 2. Multipart file upload</span>
+        <span class="hl-type">pj</span>::<span class="hl-type">RequestOptions</span> upload_opts;
+        upload_opts.form = {{<span class="hl-string">&quot;description&quot;</span>, <span class="hl-string">&quot;PeregrineJet upload test&quot;</span>}};
+        upload_opts.files.push_back(
+            <span class="hl-type">pj</span>::<span class="hl-type">FormFile</span>::from_bytes(<span class="hl-string">&quot;attachment&quot;</span>, <span class="hl-string">&quot;note.txt&quot;</span>, <span class="hl-string">&quot;Hello from PeregrineJet!&quot;</span>, <span class="hl-string">&quot;text/plain&quot;</span>));
+
+        <span class="hl-type">pj</span>::<span class="hl-type">Response</span> up_res = session.post(<span class="hl-string">&quot;https://httpbin.org/post&quot;</span>, upload_opts);
+        up_res.raise_for_status();
+        <span class="hl-type">std</span>::cout &lt;&lt; <span class="hl-string">&quot;Uploaded file echoed: &quot;</span> &lt;&lt; up_res.json()[<span class="hl-string">&quot;files&quot;</span>].dump(<span class="hl-number">2</span>) &lt;&lt; <span class="hl-string">&quot;\n&quot;</span>;
+    } <span class="hl-keyword">catch</span> (<span class="hl-keyword">const</span> <span class="hl-type">pj</span>::<span class="hl-type">RequestException</span>&amp; ex) {
+        <span class="hl-type">std</span>::cerr &lt;&lt; <span class="hl-string">&quot;Error: &quot;</span> &lt;&lt; ex.what() &lt;&lt; <span class="hl-string">&quot;\n&quot;</span>;
+        <span class="hl-keyword">return</span> <span class="hl-number">1</span>;
+    }
+    <span class="hl-keyword">return</span> <span class="hl-number">0</span>;
+}</code></pre>
+</div>
+      </div>
+      <div class="article-nav-grid"><a href="#example-auth" class="article-nav-card prev"><span class="article-nav-label">&larr; Previous</span><span class="article-nav-title">Example 04: Auth &amp; Response Hooks</span></a><a href="#roadmap" class="article-nav-card next"><span class="article-nav-label">Next &rarr;</span><span class="article-nav-title">Roadmap &amp; Compatibility</span></a></div>
+    </div><div class="doc-article-content" data-doc-id="roadmap" data-category="Reference" data-title="Roadmap &amp; Compatibility">
+      <header class="article-header">
+        <span class="article-badge">Reference</span>
+        <h1 class="article-title">Roadmap &amp; Compatibility</h1>
+        <p class="article-lead">v1.0.0 completed features, test coverage, and planned v1.1+ enhancements.</p>
+        <div class="article-meta">
+          <span>License: Apache-2.0</span>
+          <span>&bull;</span>
+          <span>Header-Only</span>
+        </div>
+      </header>
+      <div class="rich-text">
+        
+     <h2>v1.0.0 (Current — Verified with ASan+UBSan &amp; HTTP Behavior Suite)</h2>
+     <ul>
+       <li>HTTP/1.1 &amp; HTTPS (OpenSSL TLS 1.2/1.3, SNI, hostname/IP verify, mTLS)</li>
+       <li>Thread-safe <code>ConnectionPool</code>, HTTP/<code>CONNECT</code> &amp; <strong>SOCKS4/4a/5/5h</strong> proxies (with RFC 1929 auth), <code>NO_PROXY</code>, <code>.netrc</code></li>
+       <li>RFC 6265 <code>CookieJar</code>, Basic/Bearer/Proxy/Digest auth, redirects, <code>gzip</code>/<code>deflate</code>, automatic non-UTF-8 transcoding (<code>ISO-8859-1</code>, <code>Windows-1252</code>, <code>UTF-16</code>, <code>UTF-32</code>), chunked streaming, IDNA Punycode</li>
+     </ul>
+     <h2>v1.1+ (Planned)</h2>
+     <ul>
+       <li>HTTP/2 ALPN multiplexing</li>
+       <li>Windows CI validation for <code>_WIN32</code> Winsock2 guards</li>
+     </ul>
+     
+      </div>
+      <div class="article-nav-grid"><a href="#example-uploads" class="article-nav-card prev"><span class="article-nav-label">&larr; Previous</span><span class="article-nav-title">Example 05: Streaming &amp; Multipart Uploads</span></a><a href="#api-reference" class="article-nav-card next"><span class="article-nav-label">Next &rarr;</span><span class="article-nav-title">Master API Reference Catalog (4.1 Developer Interface)</span></a></div>
+    </div><div class="doc-article-content" data-doc-id="api-reference" data-category="Reference" data-title="Master API Reference Catalog (4.1 Developer Interface)">
+      <header class="article-header">
+        <span class="article-badge">Reference</span>
+        <h1 class="article-title">Master API Reference Catalog (4.1 Developer Interface)</h1>
+        <p class="article-lead">Exhaustive Sphinx-style documentation of every public function, class, method, parameter, return type, status code, and exception.</p>
+        <div class="article-meta">
+          <span>License: Apache-2.0</span>
+          <span>&bull;</span>
+          <span>Header-Only</span>
+        </div>
+      </header>
+      <div class="rich-text">
+        <h2 id="api-main">4.1.1 Main Interface (<code>peregrinejet/api.hpp</code>)</h2>
+<p>All of PeregrineJet&rsquo;s stateless functionality can be accessed by these functions. Each creates a scoped <code>pj::Session</code>, prepares and sends the request, and returns a <code>pj::Response</code>.</p>
+<div class="api-doc-card">
+<div class="api-doc-sig">pj::Response pj::request(const std::string&amp; method, const std::string&amp; url, const RequestOptions&amp; opts = RequestOptions())</div>
+<p class="api-doc-desc">Constructs, prepares, and sends a <code>Request</code>.</p>
+<div class="api-doc-meta"><strong>Parameters:</strong></div>
+<ul class="api-doc-params">
+<li><code>method</code> (<em>const std::string&amp;</em>) &ndash; HTTP method for the request: <code>GET</code>, <code>OPTIONS</code>, <code>HEAD</code>, <code>POST</code>, <code>PUT</code>, <code>PATCH</code>, <code>DELETE</code>, or any custom verb (e.g. <code>MKCOL</code>).</li>
+<li><code>url</code> (<em>const std::string&amp;</em>) &ndash; Target URL (must include scheme <code>http://</code> or <code>https://</code>). Non-ASCII hostnames are automatically IDNA Punycode encoded.</li>
+<li><code>opts</code> (<em>const RequestOptions&amp;</em>) &ndash; (optional) Configuration struct: <code>params</code> (query pairs), <code>headers</code> (<code>CaseInsensitiveMap</code>), <code>cookies</code> (<code>map&lt;string,string&gt;</code>), <code>data</code> (raw string), <code>form</code> (form pairs), <code>json</code> + <code>has_json</code>, <code>files</code> (<code>vector&lt;FormFile&gt;</code>), <code>auth_user</code>/<code>auth_pass</code>/<code>has_basic_auth</code>, <code>timeout_ms</code> (default <code>30000</code>), <code>connect_timeout_ms</code>, <code>read_timeout_ms</code>, <code>allow_redirects</code> (default <code>true</code>), <code>stream</code> (default <code>false</code>), <code>verify_ssl</code> (default <code>true</code>), <code>ca_bundle</code>, <code>client_cert</code>, <code>client_key</code>, and <code>proxies</code>.</li>
+</ul>
+<div class="api-doc-meta"><strong>Returns:</strong> <code>pj::Response</code> object.</div>
+<div class="api-doc-meta"><strong>Raises:</strong> <code>MissingSchema</code>, <code>InvalidURL</code>, <code>ConnectTimeout</code>, <code>ReadTimeout</code>, <code>SSLError</code>, <code>ProxyError</code>, <code>TooManyRedirects</code>, <code>ConnectionError</code>.</div>
+<div class="api-doc-meta" style="margin-top:10px;"><strong>Usage:</strong></div>
+<div class="code-block-wrapper">
+  <div class="code-header">
+    <span class="code-lang-tag">C++</span>
+    <button class="copy-btn" aria-label="Copy code">Copy</button>
+  </div>
+  <pre class="code-content"><code><span class="hl-type">auto</span> req = <span class="hl-type">pj</span>::request(<span class="hl-string">&quot;GET&quot;</span>, <span class="hl-string">&quot;https://httpbin.org/get&quot;</span>);
+<span class="hl-comment">// req.status_code == 200</span></code></pre>
+</div>
+</div>
+<div class="api-doc-card">
+<div class="api-doc-sig">pj::Response pj::head(const std::string&amp; url, const RequestOptions&amp; opts = RequestOptions())</div>
+<p class="api-doc-desc">Sends a <code>HEAD</code> request. If <code>allow_redirects</code> is not explicitly enabled, it defaults to <code>false</code>.</p>
+<div class="api-doc-meta"><strong>Parameters:</strong></div>
+<ul class="api-doc-params">
+<li><code>url</code> (<em>const std::string&amp;</em>) &ndash; Target URL.</li>
+<li><code>opts</code> (<em>const RequestOptions&amp;</em>) &ndash; (optional) Configuration struct: <code>params</code> (query pairs), <code>headers</code> (<code>CaseInsensitiveMap</code>), <code>cookies</code> (<code>map&lt;string,string&gt;</code>), <code>data</code> (raw string), <code>form</code> (form pairs), <code>json</code> + <code>has_json</code>, <code>files</code> (<code>vector&lt;FormFile&gt;</code>), <code>auth_user</code>/<code>auth_pass</code>/<code>has_basic_auth</code>, <code>timeout_ms</code> (default <code>30000</code>), <code>connect_timeout_ms</code>, <code>read_timeout_ms</code>, <code>allow_redirects</code> (default <code>true</code>), <code>stream</code> (default <code>false</code>), <code>verify_ssl</code> (default <code>true</code>), <code>ca_bundle</code>, <code>client_cert</code>, <code>client_key</code>, and <code>proxies</code>.</li>
+</ul>
+<div class="api-doc-meta"><strong>Returns:</strong> <code>pj::Response</code> (body is empty per RFC 9112).</div>
+</div>
+<div class="api-doc-card">
+<div class="api-doc-sig">pj::Response pj::get(const std::string&amp; url, const RequestOptions&amp; opts = RequestOptions())</div>
+<p class="api-doc-desc">Sends a <code>GET</code> request with <code>allow_redirects = true</code>.</p>
+<div class="api-doc-meta"><strong>Parameters:</strong></div>
+<ul class="api-doc-params">
+<li><code>url</code> (<em>const std::string&amp;</em>) &ndash; Target URL.</li>
+<li><code>opts</code> (<em>const RequestOptions&amp;</em>) &ndash; (optional) Configuration struct: <code>params</code> (query pairs), <code>headers</code> (<code>CaseInsensitiveMap</code>), <code>cookies</code> (<code>map&lt;string,string&gt;</code>), <code>data</code> (raw string), <code>form</code> (form pairs), <code>json</code> + <code>has_json</code>, <code>files</code> (<code>vector&lt;FormFile&gt;</code>), <code>auth_user</code>/<code>auth_pass</code>/<code>has_basic_auth</code>, <code>timeout_ms</code> (default <code>30000</code>), <code>connect_timeout_ms</code>, <code>read_timeout_ms</code>, <code>allow_redirects</code> (default <code>true</code>), <code>stream</code> (default <code>false</code>), <code>verify_ssl</code> (default <code>true</code>), <code>ca_bundle</code>, <code>client_cert</code>, <code>client_key</code>, and <code>proxies</code>.</li>
+</ul>
+<div class="api-doc-meta"><strong>Returns:</strong> <code>pj::Response</code>.</div>
+<div class="api-doc-meta" style="margin-top:10px;"><strong>Usage:</strong></div>
+<div class="code-block-wrapper">
+  <div class="code-header">
+    <span class="code-lang-tag">C++</span>
+    <button class="copy-btn" aria-label="Copy code">Copy</button>
+  </div>
+  <pre class="code-content"><code><span class="hl-type">pj</span>::<span class="hl-type">RequestOptions</span> opts;
+opts.params = {{<span class="hl-string">&quot;q&quot;</span>, <span class="hl-string">&quot;peregrinejet&quot;</span>}};
+<span class="hl-type">auto</span> res = <span class="hl-type">pj</span>::get(<span class="hl-string">&quot;https://httpbin.org/get&quot;</span>, opts);</code></pre>
+</div>
+</div>
+<div class="api-doc-card">
+<div class="api-doc-sig">pj::Response pj::post(const std::string&amp; url, const RequestOptions&amp; opts = RequestOptions())
+pj::Response pj::post(const std::string&amp; url, const Json&amp; json_payload, const RequestOptions&amp; opts = RequestOptions())</div>
+<p class="api-doc-desc">Sends a <code>POST</code> request. Pass <code>json_payload</code> to serialize JSON with <code>Content-Type: application/json</code>, or use <code>opts.form</code> / <code>opts.files</code> / <code>opts.data</code>.</p>
+<div class="api-doc-meta"><strong>Parameters:</strong></div>
+<ul class="api-doc-params">
+<li><code>url</code> (<em>const std::string&amp;</em>) &ndash; Target URL.</li>
+<li><code>json_payload</code> (<em>const Json&amp;</em>) &ndash; (overload) JSON AST serialized automatically as UTF-8 body.</li>
+<li><code>opts</code> (<em>const RequestOptions&amp;</em>) &ndash; (optional) Configuration struct: <code>params</code> (query pairs), <code>headers</code> (<code>CaseInsensitiveMap</code>), <code>cookies</code> (<code>map&lt;string,string&gt;</code>), <code>data</code> (raw string), <code>form</code> (form pairs), <code>json</code> + <code>has_json</code>, <code>files</code> (<code>vector&lt;FormFile&gt;</code>), <code>auth_user</code>/<code>auth_pass</code>/<code>has_basic_auth</code>, <code>timeout_ms</code> (default <code>30000</code>), <code>connect_timeout_ms</code>, <code>read_timeout_ms</code>, <code>allow_redirects</code> (default <code>true</code>), <code>stream</code> (default <code>false</code>), <code>verify_ssl</code> (default <code>true</code>), <code>ca_bundle</code>, <code>client_cert</code>, <code>client_key</code>, and <code>proxies</code>.</li>
+</ul>
+<div class="api-doc-meta"><strong>Returns:</strong> <code>pj::Response</code>.</div>
+</div>
+<div class="api-doc-card">
+<div class="api-doc-sig">pj::Response pj::put(const std::string&amp; url, [const Json&amp; json_payload,] const RequestOptions&amp; opts = RequestOptions())</div>
+<p class="api-doc-desc">Sends a <code>PUT</code> request.</p>
+<div class="api-doc-meta"><strong>Parameters:</strong></div>
+<ul class="api-doc-params">
+<li><code>url</code> (<em>const std::string&amp;</em>) &ndash; Target URL.</li>
+<li><code>json_payload</code> (<em>const Json&amp;</em>) &ndash; (optional overload) JSON body.</li>
+<li><code>opts</code> (<em>const RequestOptions&amp;</em>) &ndash; (optional) Configuration struct: <code>params</code> (query pairs), <code>headers</code> (<code>CaseInsensitiveMap</code>), <code>cookies</code> (<code>map&lt;string,string&gt;</code>), <code>data</code> (raw string), <code>form</code> (form pairs), <code>json</code> + <code>has_json</code>, <code>files</code> (<code>vector&lt;FormFile&gt;</code>), <code>auth_user</code>/<code>auth_pass</code>/<code>has_basic_auth</code>, <code>timeout_ms</code> (default <code>30000</code>), <code>connect_timeout_ms</code>, <code>read_timeout_ms</code>, <code>allow_redirects</code> (default <code>true</code>), <code>stream</code> (default <code>false</code>), <code>verify_ssl</code> (default <code>true</code>), <code>ca_bundle</code>, <code>client_cert</code>, <code>client_key</code>, and <code>proxies</code>.</li>
+</ul>
+<div class="api-doc-meta"><strong>Returns:</strong> <code>pj::Response</code>.</div>
+</div>
+<div class="api-doc-card">
+<div class="api-doc-sig">pj::Response pj::patch(const std::string&amp; url, [const Json&amp; json_payload,] const RequestOptions&amp; opts = RequestOptions())</div>
+<p class="api-doc-desc">Sends a <code>PATCH</code> request.</p>
+<div class="api-doc-meta"><strong>Parameters:</strong></div>
+<ul class="api-doc-params">
+<li><code>url</code> (<em>const std::string&amp;</em>) &ndash; Target URL.</li>
+<li><code>json_payload</code> (<em>const Json&amp;</em>) &ndash; (optional overload) JSON body.</li>
+<li><code>opts</code> (<em>const RequestOptions&amp;</em>) &ndash; (optional) Configuration struct: <code>params</code> (query pairs), <code>headers</code> (<code>CaseInsensitiveMap</code>), <code>cookies</code> (<code>map&lt;string,string&gt;</code>), <code>data</code> (raw string), <code>form</code> (form pairs), <code>json</code> + <code>has_json</code>, <code>files</code> (<code>vector&lt;FormFile&gt;</code>), <code>auth_user</code>/<code>auth_pass</code>/<code>has_basic_auth</code>, <code>timeout_ms</code> (default <code>30000</code>), <code>connect_timeout_ms</code>, <code>read_timeout_ms</code>, <code>allow_redirects</code> (default <code>true</code>), <code>stream</code> (default <code>false</code>), <code>verify_ssl</code> (default <code>true</code>), <code>ca_bundle</code>, <code>client_cert</code>, <code>client_key</code>, and <code>proxies</code>.</li>
+</ul>
+<div class="api-doc-meta"><strong>Returns:</strong> <code>pj::Response</code>.</div>
+</div>
+<div class="api-doc-card">
+<div class="api-doc-sig">pj::Response pj::del(const std::string&amp; url, const RequestOptions&amp; opts = RequestOptions())</div>
+<p class="api-doc-desc">Sends a <code>DELETE</code> request (named <code>del</code> because <code>delete</code> is a C++ keyword).</p>
+<div class="api-doc-meta"><strong>Parameters:</strong></div>
+<ul class="api-doc-params">
+<li><code>url</code> (<em>const std::string&amp;</em>) &ndash; Target URL.</li>
+<li><code>opts</code> (<em>const RequestOptions&amp;</em>) &ndash; (optional) Configuration struct: <code>params</code> (query pairs), <code>headers</code> (<code>CaseInsensitiveMap</code>), <code>cookies</code> (<code>map&lt;string,string&gt;</code>), <code>data</code> (raw string), <code>form</code> (form pairs), <code>json</code> + <code>has_json</code>, <code>files</code> (<code>vector&lt;FormFile&gt;</code>), <code>auth_user</code>/<code>auth_pass</code>/<code>has_basic_auth</code>, <code>timeout_ms</code> (default <code>30000</code>), <code>connect_timeout_ms</code>, <code>read_timeout_ms</code>, <code>allow_redirects</code> (default <code>true</code>), <code>stream</code> (default <code>false</code>), <code>verify_ssl</code> (default <code>true</code>), <code>ca_bundle</code>, <code>client_cert</code>, <code>client_key</code>, and <code>proxies</code>.</li>
+</ul>
+<div class="api-doc-meta"><strong>Returns:</strong> <code>pj::Response</code>.</div>
+</div>
+<div class="api-doc-card">
+<div class="api-doc-sig">pj::Response pj::options(const std::string&amp; url, const RequestOptions&amp; opts = RequestOptions())</div>
+<p class="api-doc-desc">Sends an <code>OPTIONS</code> request.</p>
+<div class="api-doc-meta"><strong>Parameters:</strong></div>
+<ul class="api-doc-params">
+<li><code>url</code> (<em>const std::string&amp;</em>) &ndash; Target URL.</li>
+<li><code>opts</code> (<em>const RequestOptions&amp;</em>) &ndash; (optional) Configuration struct: <code>params</code> (query pairs), <code>headers</code> (<code>CaseInsensitiveMap</code>), <code>cookies</code> (<code>map&lt;string,string&gt;</code>), <code>data</code> (raw string), <code>form</code> (form pairs), <code>json</code> + <code>has_json</code>, <code>files</code> (<code>vector&lt;FormFile&gt;</code>), <code>auth_user</code>/<code>auth_pass</code>/<code>has_basic_auth</code>, <code>timeout_ms</code> (default <code>30000</code>), <code>connect_timeout_ms</code>, <code>read_timeout_ms</code>, <code>allow_redirects</code> (default <code>true</code>), <code>stream</code> (default <code>false</code>), <code>verify_ssl</code> (default <code>true</code>), <code>ca_bundle</code>, <code>client_cert</code>, <code>client_key</code>, and <code>proxies</code>.</li>
+</ul>
+<div class="api-doc-meta"><strong>Returns:</strong> <code>pj::Response</code>.</div>
+</div>
+<h2 id="api-exceptions">4.1.2 Exceptions (<code>peregrinejet/exceptions.hpp</code>)</h2>
+<div class="api-doc-card">
+<div class="api-doc-sig">class pj::RequestException : public std::runtime_error</div>
+<p class="api-doc-desc">Base exception class for all PeregrineJet errors. Exposes <code>int status_code() const</code> and <code>const std::string&amp; url() const</code>.</p>
+</div>
+<div class="api-doc-card">
+<div class="api-doc-sig">class pj::ConnectionError : public RequestException</div>
+<p class="api-doc-desc">A connection error occurred (DNS resolution failure, connection refused, or unexpected socket EOF).</p>
+</div>
+<div class="api-doc-card">
+<div class="api-doc-sig">class pj::HTTPError : public RequestException</div>
+<p class="api-doc-desc">An HTTP error occurred. Thrown by <code>Response::raise_for_status()</code> when <code>400 &lt;= status_code &lt; 600</code>.</p>
+</div>
+<div class="api-doc-card">
+<div class="api-doc-sig">class pj::TooManyRedirects : public RequestException</div>
+<p class="api-doc-desc">Too many redirects (exceeded <code>Session::max_redirects</code>, default <code>30</code>).</p>
+</div>
+<div class="api-doc-card">
+<div class="api-doc-sig">class pj::ConnectTimeout : public Timeout</div>
+<p class="api-doc-desc">The request timed out while trying to connect to the remote server (TCP or TLS handshake). Requests that produced this error are safe to retry.</p>
+</div>
+<div class="api-doc-card">
+<div class="api-doc-sig">class pj::ReadTimeout : public Timeout</div>
+<p class="api-doc-desc">The server did not send any data in the allotted <code>read_timeout_ms</code>.</p>
+</div>
+<div class="api-doc-card">
+<div class="api-doc-sig">class pj::Timeout : public RequestException</div>
+<p class="api-doc-desc">Base timeout exception. Catching <code>pj::Timeout</code> catches both <code>ConnectTimeout</code> and <code>ReadTimeout</code>.</p>
+</div>
+<div class="api-doc-card">
+<div class="api-doc-sig">class pj::SSLError : public ConnectionError</div>
+<p class="api-doc-desc">An OpenSSL TLS handshake, certificate verification, or hostname/IP SAN verification error occurred.</p>
+</div>
+<div class="api-doc-card">
+<div class="api-doc-sig">class pj::ProxyError : public ConnectionError</div>
+<p class="api-doc-desc">An HTTP proxy error or <code>CONNECT</code> tunnel failure occurred.</p>
+</div>
+<div class="api-doc-card">
+<div class="api-doc-sig">class pj::JSONDecodeError : public InvalidJSONError</div>
+<p class="api-doc-desc">Couldn&rsquo;t decode the text into JSON. Exposes <code>size_t pos() const</code> byte offset.</p>
+</div>
+<div class="api-doc-card">
+<div class="api-doc-sig">class pj::MissingSchema / InvalidSchema / InvalidURL / InvalidProxyURL / InvalidHeader</div>
+<p class="api-doc-desc">URL or header validation failed before sending (missing <code>http://</code>, unmounted scheme, malformed host/port, or CRLF in header).</p>
+</div>
+<div class="api-doc-card">
+<div class="api-doc-sig">class pj::ChunkedEncodingError / ContentDecodingError / StreamConsumedError / RetryError / UnrewindableBodyError</div>
+<p class="api-doc-desc">Wire decoding, <code>zlib</code> decompression, or stream consumption errors.</p>
+</div>
+<h2 id="api-sessions">4.1.3 Request Sessions (<code>peregrinejet/session.hpp</code>)</h2>
+<p><code>pj::Session</code> provides cookie persistence, connection-pooling via <code>HTTPAdapter</code>, and shared configuration across requests.</p>
+<div class="api-doc-card">
+<div class="api-doc-sig">pj::Session::Session()</div>
+<p class="api-doc-desc">Initializes default headers (<code>User-Agent</code>, <code>Accept: */*</code>, <code>Accept-Encoding: gzip, deflate</code> if zlib, <code>Connection: keep-alive</code>) and mounts <code>HTTPAdapter</code> for <code>https://</code> and <code>http://</code>.</p>
+<div class="api-doc-meta" style="margin-top:10px;"><strong>Usage:</strong></div>
+<div class="code-block-wrapper">
+  <div class="code-header">
+    <span class="code-lang-tag">C++</span>
+    <button class="copy-btn" aria-label="Copy code">Copy</button>
+  </div>
+  <pre class="code-content"><code><span class="hl-type">pj</span>::<span class="hl-type">Session</span> s;
+s.headers.set(<span class="hl-string">&quot;X-App&quot;</span>, <span class="hl-string">&quot;MyClient&quot;</span>);
+<span class="hl-type">auto</span> r = s.get(<span class="hl-string">&quot;https://httpbin.org/get&quot;</span>);</code></pre>
+</div>
+</div>
+<div class="api-doc-card">
+<div class="api-doc-sig">Session Attributes</div>
+<p class="api-doc-desc">Public fields configuring session-wide defaults:</p>
+<div class="api-doc-meta"><strong>Parameters:</strong></div>
+<ul class="api-doc-params">
+<li><code>headers</code> (<em>CaseInsensitiveMap</em>) &ndash; Default headers sent on every request.</li>
+<li><code>cookies</code> (<em>CookieJar</em>) &ndash; Persistent RFC 6265 cookie jar updated from every response.</li>
+<li><code>params</code> (<em>QueryParams</em>) &ndash; Default query parameters appended to every request URL.</li>
+<li><code>auth</code> (<em>std::shared_ptr&lt;AuthBase&gt;</em>) &ndash; Default authentication handler (<code>HTTPBasicAuth</code>, <code>BearerAuth</code>, <code>HTTPDigestAuth</code>).</li>
+<li><code>hooks</code> (<em>HookRegistry</em>) &ndash; Session-wide <code>on_response</code> callbacks.</li>
+<li><code>verify_ssl / ca_bundle</code> (<em>bool (true) / std::string</em>) &ndash; Default TLS certificate verification and custom PEM CA bundle path.</li>
+<li><code>client_cert / client_key</code> (<em>std::string</em>) &ndash; Default mTLS client certificate and private key paths.</li>
+<li><code>max_redirects</code> (<em>int (30)</em>) &ndash; Maximum redirect hops before throwing <code>TooManyRedirects</code>.</li>
+<li><code>stream</code> (<em>bool (false)</em>) &ndash; Default streaming mode.</li>
+<li><code>trust_env</code> (<em>bool (true)</em>) &ndash; Read <code>HTTP_PROXY</code>, <code>HTTPS_PROXY</code>, <code>NO_PROXY</code>, <code>REQUESTS_CA_BUNDLE</code>, and <code>~/.netrc</code>.</li>
+</ul>
+</div>
+<div class="api-doc-card">
+<div class="api-doc-sig">void Session::mount(const std::string&amp; prefix, std::shared_ptr&lt;BaseAdapter&gt; adapter)</div>
+<p class="api-doc-desc">Registers a connection adapter for a URL prefix. Adapters are sorted in descending order by prefix length.</p>
+<div class="api-doc-meta"><strong>Parameters:</strong></div>
+<ul class="api-doc-params">
+<li><code>prefix</code> (<em>const std::string&amp;</em>) &ndash; URL prefix (e.g. <code>"https://"</code> or <code>"https://api.example.com"</code>).</li>
+<li><code>adapter</code> (<em>std::shared_ptr&lt;BaseAdapter&gt;</em>) &ndash; Adapter instance.</li>
+</ul>
+</div>
+<div class="api-doc-card">
+<div class="api-doc-sig">std::shared_ptr&lt;BaseAdapter&gt; Session::get_adapter(const std::string&amp; url) const</div>
+<p class="api-doc-desc">Returns the longest-matching mounted adapter for <code>url</code>.</p>
+<div class="api-doc-meta"><strong>Parameters:</strong></div>
+<ul class="api-doc-params">
+<li><code>url</code> (<em>const std::string&amp;</em>) &ndash; Target URL.</li>
+</ul>
+<div class="api-doc-meta"><strong>Returns:</strong> <code>std::shared_ptr&lt;BaseAdapter&gt;</code>.</div>
+<div class="api-doc-meta"><strong>Raises:</strong> <code>InvalidSchema</code> if no mounted prefix matches.</div>
+</div>
+<div class="api-doc-card">
+<div class="api-doc-sig">PreparedRequest Session::prepare_request(const Request&amp; req) const</div>
+<p class="api-doc-desc">Constructs a <code>PreparedRequest</code> with settings merged from <code>req</code> and this <code>Session</code> (headers, params, cookies, auth, <code>.netrc</code>).</p>
+<div class="api-doc-meta"><strong>Parameters:</strong></div>
+<ul class="api-doc-params">
+<li><code>req</code> (<em>const Request&amp;</em>) &ndash; Raw user request.</li>
+</ul>
+<div class="api-doc-meta"><strong>Returns:</strong> <code>PreparedRequest</code>.</div>
+</div>
+<div class="api-doc-card">
+<div class="api-doc-sig">Response Session::send(const PreparedRequest&amp; prep, const RequestOptions&amp; opts = RequestOptions())</div>
+<p class="api-doc-desc">Sends a <code>PreparedRequest</code> through the matched adapter, measures <code>elapsed_ms</code>, runs <code>auth-&gt;on_response</code>, dispatches hooks, extracts cookies, and resolves redirects.</p>
+<div class="api-doc-meta"><strong>Parameters:</strong></div>
+<ul class="api-doc-params">
+<li><code>prep</code> (<em>const PreparedRequest&amp;</em>) &ndash; Prepared request.</li>
+<li><code>opts</code> (<em>const RequestOptions&amp;</em>) &ndash; Runtime options (timeout, stream, allow_redirects, proxies, TLS).</li>
+</ul>
+<div class="api-doc-meta"><strong>Returns:</strong> <code>pj::Response</code>.</div>
+</div>
+<div class="api-doc-card">
+<div class="api-doc-sig">void Session::close()</div>
+<p class="api-doc-desc">Closes all mounted adapters and clears idle pooled connections.</p>
+</div>
+<div class="api-doc-card">
+<div class="api-doc-sig">static bool Session::should_strip_auth(const Url&amp; old_url, const Url&amp; new_url)</div>
+<p class="api-doc-desc">Decides whether the <code>Authorization</code> header should be removed on redirect (returns <code>true</code> on host change, port change except <code>http:80</code>&rarr;<code>https:443</code>, or <code>https</code>&rarr;<code>http</code> downgrade).</p>
+<div class="api-doc-meta"><strong>Returns:</strong> <code>bool</code>.</div>
+</div>
+<div class="api-doc-card">
+<div class="api-doc-sig">Response Session::request(const std::string&amp; method, const std::string&amp; url, const RequestOptions&amp; opts = RequestOptions())</div>
+<p class="api-doc-desc">Constructs a <code>Request</code>, merges session defaults and environment settings via <code>prepare_request()</code>, and dispatches it via <code>send()</code>.</p>
+<div class="api-doc-meta"><strong>Parameters:</strong></div>
+<ul class="api-doc-params">
+<li><code>method</code> (<em>const std::string&amp;</em>) &ndash; HTTP method (<code>GET</code>, <code>POST</code>, <code>PUT</code>, <code>PATCH</code>, <code>DELETE</code>, <code>HEAD</code>, <code>OPTIONS</code>, or custom verb).</li>
+<li><code>url</code> (<em>const std::string&amp;</em>) &ndash; Target URL for the request.</li>
+<li><code>opts</code> (<em>const RequestOptions&amp;</em>) &ndash; (optional) Per-request overrides (<code>params</code>, <code>headers</code>, <code>cookies</code>, <code>data</code>, <code>form</code>, <code>json</code>, <code>files</code>, <code>auth_*</code>, timeouts, <code>allow_redirects</code>, <code>stream</code>, TLS, <code>proxies</code>).</li>
+</ul>
+<div class="api-doc-meta"><strong>Returns:</strong> <code>pj::Response</code>.</div>
+</div>
+<div class="api-doc-card">
+<div class="api-doc-sig">Response Session::get(const std::string&amp; url, const RequestOptions&amp; opts = RequestOptions())</div>
+<p class="api-doc-desc">Sends a <code>GET</code> request using this session&rsquo;s cookies, headers, auth, and connection pool.</p>
+<div class="api-doc-meta"><strong>Returns:</strong> <code>pj::Response</code>.</div>
+</div>
+<div class="api-doc-card">
+<div class="api-doc-sig">Response Session::head(const std::string&amp; url, const RequestOptions&amp; opts = RequestOptions())</div>
+<p class="api-doc-desc">Sends a <code>HEAD</code> request. Note: Unlike <code>pj::head()</code>, <code>Session::head()</code> follows <code>opts.allow_redirects</code> unless overridden.</p>
+<div class="api-doc-meta"><strong>Returns:</strong> <code>pj::Response</code>.</div>
+</div>
+<div class="api-doc-card">
+<div class="api-doc-sig">Response Session::post(const std::string&amp; url, [const Json&amp; json_payload,] const RequestOptions&amp; opts = RequestOptions())</div>
+<p class="api-doc-desc">Sends a <code>POST</code> request. The <code>Json</code> overload sets <code>Content-Type: application/json</code> automatically.</p>
+<div class="api-doc-meta"><strong>Returns:</strong> <code>pj::Response</code>.</div>
+</div>
+<div class="api-doc-card">
+<div class="api-doc-sig">Response Session::put / patch / del / options(const std::string&amp; url, ... , const RequestOptions&amp; opts = RequestOptions())</div>
+<p class="api-doc-desc">Convenience session methods for <code>PUT</code>, <code>PATCH</code>, <code>DELETE</code> (<code>del()</code>), and <code>OPTIONS</code>.</p>
+<div class="api-doc-meta"><strong>Returns:</strong> <code>pj::Response</code>.</div>
+</div>
+
+<h2 id="api-lower">4.1.4 Lower-Level Classes: <code>Request</code> &amp; <code>Response</code></h2>
+<div class="api-doc-card">
+<div class="api-doc-sig">class pj::Request (request.hpp)</div>
+<p class="api-doc-desc">A user-created <code>Request</code> object used to prepare a <code>PreparedRequest</code> before transmission.</p>
+<div class="api-doc-meta"><strong>Public Attributes:</strong></div>
+<ul class="api-doc-params">
+<li><code>method</code> (<em>std::string</em>) &ndash; HTTP method to use.</li>
+<li><code>url</code> (<em>std::string</em>) &ndash; Target URL.</li>
+<li><code>params</code> (<em>QueryParams</em>) &ndash; Query-string key/value pairs appended to <code>url</code>.</li>
+<li><code>headers</code> (<em>CaseInsensitiveMap</em>) &ndash; Request headers.</li>
+<li><code>cookies</code> (<em>std::map&lt;std::string, std::string&gt;</em>) &ndash; Cookies to attach to the <code>Cookie:</code> header.</li>
+<li><code>data</code> (<em>std::string</em>) &ndash; Raw request body bytes.</li>
+<li><code>form</code> (<em>FormFields</em>) &ndash; Form-encoded key/value pairs.</li>
+<li><code>json</code> (<em>Json</em>) / <code>has_json</code> (<em>bool</em>) &ndash; JSON payload and activation flag.</li>
+<li><code>files</code> (<em>std::vector&lt;FormFile&gt;</em>) &ndash; Multipart files to upload.</li>
+<li><code>auth_user</code> / <code>auth_pass</code> / <code>has_basic_auth</code> &ndash; Optional Basic Auth credentials.</li>
+</ul>
+</div>
+<div class="api-doc-card">
+<div class="api-doc-sig">PreparedRequest Request::prepare() const</div>
+<p class="api-doc-desc">Constructs a wire-ready <code>PreparedRequest</code> from <code>Request</code> fields in strict order: <code>method</code> &rarr; <code>url</code> &rarr; <code>headers</code> &rarr; <code>cookies</code> &rarr; <code>body</code> &rarr; <code>auth</code>.</p>
+<div class="api-doc-meta"><strong>Returns:</strong> <code>PreparedRequest</code>.</div>
+</div>
+<div class="api-doc-card">
+<div class="api-doc-sig">class pj::Response (response.hpp)</div>
+<p class="api-doc-desc">The <code>Response</code> object, which contains a server&rsquo;s response to an HTTP request.</p>
+<div class="api-doc-meta"><strong>Public Attributes:</strong></div>
+<ul class="api-doc-params">
+<li><code>status_code</code> (<em>int</em>) &ndash; Integer code of responded HTTP status, e.g. <code>200</code> or <code>404</code>.</li>
+<li><code>reason</code> (<em>std::string</em>) &ndash; Textual reason of responded HTTP status, e.g. <code>&quot;OK&quot;</code> or <code>&quot;Not Found&quot;</code>.</li>
+<li><code>url</code> (<em>std::string</em>) &ndash; Final URL location of the response (after redirects).</li>
+<li><code>headers</code> (<em>CaseInsensitiveMap</em>) &ndash; Case-insensitive dictionary of response headers.</li>
+<li><code>body</code> (<em>std::string</em>) &ndash; Raw (decompressed) response content in bytes.</li>
+<li><code>raw_set_cookies</code> (<em>std::vector&lt;std::string&gt;</em>) &ndash; Preserved raw <code>Set-Cookie</code> header values.</li>
+<li><code>encoding</code> (<em>std::string</em>) &ndash; Encoding to decode with when accessing <code>text()</code> (populated from <code>Content-Type</code>).</li>
+<li><code>elapsed_ms</code> (<em>double</em>) &ndash; Elapsed time in milliseconds between sending the request and receiving response headers.</li>
+<li><code>request</code> (<em>PreparedRequest</em>) &ndash; The <code>PreparedRequest</code> object to which this is a response.</li>
+<li><code>history</code> (<em>std::vector&lt;Response&gt;</em>) &ndash; List of intermediate redirect / auth-retry <code>Response</code> objects (oldest to most recent).</li>
+<li><code>content_consumed</code> (<em>bool</em>) &ndash; Whether the streaming response body has been fully consumed.</li>
+</ul>
+</div>
+<div class="api-doc-card">
+<div class="api-doc-sig">bool Response::ok() const</div>
+<p class="api-doc-desc">Returns <code>true</code> if <code>200 &lt;= status_code &lt; 400</code>, <code>false</code> otherwise.</p>
+</div>
+<div class="api-doc-card">
+<div class="api-doc-sig">bool Response::is_redirect() const / bool Response::is_permanent_redirect() const</div>
+<p class="api-doc-desc"><code>is_redirect()</code> returns <code>true</code> if this response is a well-formed HTTP redirect that could be processed automatically (<code>Location</code> header + 301/302/303/307/308). <code>is_permanent_redirect()</code> checks for <code>301</code> or <code>308</code> with a <code>Location</code> header.</p>
+</div>
+<div class="api-doc-card">
+<div class="api-doc-sig">void Response::raise_for_status() const</div>
+<p class="api-doc-desc">Throws <code>pj::HTTPError</code> if <code>400 &lt;= status_code &lt; 600</code>.</p>
+<div class="api-doc-meta"><strong>Raises:</strong> <code>HTTPError</code>.</div>
+</div>
+<div class="api-doc-card">
+<div class="api-doc-sig">const std::string&amp; Response::text()</div>
+<p class="api-doc-desc">Loads all stream chunks (if <code>stream=true</code>), decompresses <code>gzip</code>/<code>deflate</code>, and automatically transcodes non-UTF-8 <code>Response::encoding</code> (<code>ISO-8859-1</code>, <code>Windows-1252</code>, <code>UTF-16LE/BE</code>, <code>UTF-32LE/BE</code>, <code>UTF-8-SIG</code>, <code>ASCII</code>) to UTF-8 via <code>encoding::to_utf8()</code> while preserving raw bytes in <code>Response::body</code>.</p>
+<div class="api-doc-meta"><strong>Returns:</strong> <code>const std::string&amp;</code> (UTF-8 decoded text).</div>
+</div>
+<div class="api-doc-card">
+<div class="api-doc-sig">Json Response::json()</div>
+<p class="api-doc-desc">Transcodes the response body to UTF-8 (using <code>Response::encoding</code> or <code>Response::guess_json_utf(body)</code> when empty) and parses it as a <code>pj::Json</code> AST.</p>
+<div class="api-doc-meta"><strong>Returns:</strong> <code>pj::Json</code>.</div>
+<div class="api-doc-meta"><strong>Raises:</strong> <code>JSONDecodeError</code>.</div>
+</div>
+<div class="api-doc-card">
+<div class="api-doc-sig">const PreparedRequest* Response::next() const</div>
+<p class="api-doc-desc">Returns a pointer to the prepared next redirect request when <code>allow_redirects=false</code> and <code>is_redirect()</code> is true, else <code>nullptr</code>.</p>
+</div>
+<div class="api-doc-card">
+<div class="api-doc-sig">std::map&lt;std::string, std::map&lt;std::string, std::string&gt;&gt; Response::links() const</div>
+<p class="api-doc-desc">Returns the parsed header links of the response (RFC 8288 <code>Link</code> header), keyed by <code>rel</code> (or <code>url</code>).</p>
+</div>
+<div class="api-doc-card">
+<div class="api-doc-sig">void Response::iter_content(size_t chunk_size, const std::function&lt;bool(const std::string&amp;)&gt;&amp; cb)</div>
+<p class="api-doc-desc">Iterates over the response data in chunks of up to <code>chunk_size</code> bytes. Avoids reading the entire response into memory at once for large files. Return <code>false</code> from <code>cb</code> to stop early.</p>
+<div class="api-doc-meta"><strong>Parameters:</strong></div>
+<ul class="api-doc-params">
+<li><code>chunk_size</code> (<em>size_t</em>) &ndash; Maximum chunk size in bytes.</li>
+<li><code>cb</code> (<em>std::function&amp;lt;bool(const std::string&amp;amp;)&amp;gt;</em>) &ndash; Callback receiving each chunk; return <code>true</code> to continue, <code>false</code> to stop.</li>
+</ul>
+<div class="api-doc-meta"><strong>Raises:</strong> <code>StreamConsumedError</code> if already consumed.</div>
+</div>
+<div class="api-doc-card">
+<div class="api-doc-sig">void Response::iter_lines(const std::function&lt;bool(const std::string&amp;)&gt;&amp; cb, size_t chunk_size = 512)</div>
+<p class="api-doc-desc">Iterates over the response data one line at a time (stripping trailing <code>\r\n</code> or <code>\n</code>).</p>
+<div class="api-doc-meta"><strong>Parameters:</strong></div>
+<ul class="api-doc-params">
+<li><code>cb</code> (<em>std::function&amp;lt;bool(const std::string&amp;amp;)&amp;gt;</em>) &ndash; Callback per line.</li>
+<li><code>chunk_size</code> (<em>size_t</em>) &ndash; Internal read chunk size (default <code>512</code>).</li>
+</ul>
+</div>
+<div class="api-doc-card">
+<div class="api-doc-sig">void Response::close()</div>
+<p class="api-doc-desc">Releases the underlying connection back to the pool or closes the stream. Should only need to be called explicitly if <code>stream=true</code> was only partially read.</p>
+</div>
+
+<h2 id="api-lower-lower">4.1.5 Lower-Lower-Level Classes: <code>PreparedRequest</code>, <code>BaseAdapter</code> &amp; <code>HTTPAdapter</code></h2>
+<div class="api-doc-card">
+<div class="api-doc-sig">class pj::PreparedRequest (request.hpp)</div>
+<p class="api-doc-desc">The fully mutable <code>PreparedRequest</code> object containing the exact data that will be sent to the server. Generated from a <code>Request</code> via <code>Request::prepare()</code> or <code>Session::prepare_request()</code>.</p>
+<div class="api-doc-meta"><strong>Public Attributes &amp; Methods:</strong></div>
+<ul class="api-doc-params">
+<li><code>method</code> (<em>std::string</em>) &ndash; Uppercase HTTP verb.</li>
+<li><code>url</code> (<em>std::string</em>) &ndash; Canonicalized target URL with query parameters.</li>
+<li><code>parsed_url</code> (<em>Url</em>) &ndash; Parsed RFC 3986 URL structure.</li>
+<li><code>headers</code> (<em>CaseInsensitiveMap</em>) &ndash; Validated HTTP headers.</li>
+<li><code>body</code> (<em>std::string</em>) &ndash; Serialized request body bytes.</li>
+<li><code>path_url()</code> (<em>method</em>) &ndash; Returns <code>path[?query]</code> for the HTTP/1.1 request line.</li>
+<li><code>prepare(...)</code> / <code>prepare_method()</code> / <code>prepare_url()</code> / <code>prepare_headers()</code> / <code>prepare_cookies()</code> / <code>prepare_body()</code> / <code>prepare_auth()</code> &ndash; Granular preparation hooks.</li>
+</ul>
+</div>
+<div class="api-doc-card">
+<div class="api-doc-sig">class pj::BaseAdapter (adapter.hpp)</div>
+<p class="api-doc-desc">The Base Transport Adapter interface. Subclass this to implement custom transports or in-memory test mocks (<code>MockAdapter</code>).</p>
+<div class="api-doc-meta"><strong>Virtual Methods:</strong></div>
+<ul class="api-doc-params">
+<li><code>send(const PreparedRequest&amp; req, const RequestOptions&amp; opts)</code> &rarr; <code>Response</code>.</li>
+<li><code>close()</code> &rarr; <code>void</code> (cleans up adapter-specific connections).</li>
+</ul>
+</div>
+<div class="api-doc-card">
+<div class="api-doc-sig">HTTPAdapter::HTTPAdapter(size_t pool_connections = 10, size_t pool_maxsize = 10, int max_retries = 0)</div>
+<p class="api-doc-desc">Built-in HTTP/HTTPS transport adapter backed by <code>ConnectionPool</code> and <code>TcpTlsConnection</code>. Supports direct connections, HTTP/HTTPS <code>CONNECT</code> proxies, and <code>socks4://</code> / <code>socks4a://</code> / <code>socks5://</code> / <code>socks5h://</code> proxies (including RFC 1929 auth and TLS upgrade).</p>
+<div class="api-doc-meta"><strong>Parameters:</strong></div>
+<ul class="api-doc-params">
+<li><code>pool_connections</code> (<em>size_t</em>) &ndash; Max host pool buckets to cache.</li>
+<li><code>pool_maxsize</code> (<em>size_t</em>) &ndash; Max idle sockets per bucket.</li>
+<li><code>max_retries</code> (<em>int</em>) &ndash; Automatic retries on <code>ConnectTimeout</code> / <code>ConnectionError</code>.</li>
+</ul>
+<div class="api-doc-meta"><strong>Methods:</strong> <code>send(req, opts)</code>, <code>close()</code>.</div>
+</div>
+
+<h2 id="api-auth">4.1.6 Authentication (<code>peregrinejet/auth.hpp</code>)</h2>
+<div class="api-doc-card">
+<div class="api-doc-sig">class pj::AuthBase</div>
+<p class="api-doc-desc">Base class that all authentication implementations derive from.</p>
+<div class="api-doc-meta"><strong>Virtual Methods:</strong></div>
+<ul class="api-doc-params">
+<li><code>apply(PreparedRequest&amp; req)</code> &ndash; Mutates <code>req</code> (e.g. sets <code>Authorization</code> header) before sending.</li>
+<li><code>on_response(Response&amp; res, const std::function&lt;Response(const PreparedRequest&amp;)&gt;&amp; resend)</code> &ndash; Optional response hook (e.g. handling <code>401</code> challenges).</li>
+</ul>
+</div>
+<div class="api-doc-card">
+<div class="api-doc-sig">HTTPBasicAuth(std::string username, std::string password) / HTTPProxyAuth(std::string username, std::string password)</div>
+<p class="api-doc-desc">Attaches HTTP Basic Authentication (<code>Authorization: Basic ...</code>) or Proxy Basic Authentication (<code>Proxy-Authorization: Basic ...</code>) to the <code>PreparedRequest</code>.</p>
+</div>
+<div class="api-doc-card">
+<div class="api-doc-sig">BearerAuth(std::string token)</div>
+<p class="api-doc-desc">Attaches OAuth2 / JWT Bearer Authentication (<code>Authorization: Bearer &lt;token&gt;</code>) to the <code>PreparedRequest</code>.</p>
+</div>
+<div class="api-doc-card">
+<div class="api-doc-sig">HTTPDigestAuth(std::string username, std::string password)</div>
+<p class="api-doc-desc">Attaches HTTP Digest Authentication (RFC 2617 / RFC 7616) supporting <code>MD5</code>, <code>MD5-SESS</code>, <code>SHA</code>, <code>SHA-256</code>, and <code>SHA-512</code> with automatic <code>401</code> challenge interception and retry.</p>
+</div>
+
+<h2 id="api-encodings">4.1.7 Encodings (<code>peregrinejet/encoding.hpp</code> &amp; <code>Response</code>)</h2>
+<div class="api-doc-card">
+<div class="api-doc-sig">std::string pj::encoding::to_utf8(const std::string&amp; data, const std::string&amp; charset)</div>
+<p class="api-doc-desc">Pure C++ character-set transcoder converting <code>utf-8</code>, <code>utf-8-sig</code>, <code>iso-8859-1</code>/<code>latin1</code>, <code>windows-1252</code>/<code>cp1252</code>, <code>ascii</code>, <code>utf-16</code>/<code>le</code>/<code>be</code> (with surrogate pairs &amp; BOM), and <code>utf-32</code>/<code>le</code>/<code>be</code> to UTF-8.</p>
+<div class="api-doc-meta"><strong>Parameters:</strong></div>
+<ul class="api-doc-params">
+<li><code>data</code> (<em>const std::string&amp;</em>) &ndash; Raw input byte string.</li>
+<li><code>charset</code> (<em>const std::string&amp;</em>) &ndash; Case-insensitive charset name (e.g. from <code>Content-Type</code>).</li>
+</ul>
+<div class="api-doc-meta"><strong>Returns:</strong> <code>std::string</code> (UTF-8 encoded string).</div>
+</div>
+<div class="api-doc-card">
+<div class="api-doc-sig">static std::string Response::encoding_from_headers(const CaseInsensitiveMap&amp; hdrs)</div>
+<p class="api-doc-desc">Returns encodings from given HTTP Headers (<code>Content-Type</code> <code>charset=...</code> parameter).</p>
+</div>
+<div class="api-doc-card">
+<div class="api-doc-sig">static std::string Response::guess_json_utf(const std::string&amp; data)</div>
+<p class="api-doc-desc">Detects UTF-8/UTF-16/UTF-32 encoding of a JSON byte buffer via BOM or RFC 4627 null-byte patterns.</p>
+</div>
+
+<h2 id="api-cookies">4.1.8 Cookies (<code>peregrinejet/cookies.hpp</code>)</h2>
+<div class="api-doc-card">
+<div class="api-doc-sig">struct pj::Cookie &amp; class pj::CookieJar</div>
+<p class="api-doc-desc">Thread-safe RFC 6265 cookie store. <code>Cookie</code> stores <code>name</code>, <code>value</code>, <code>domain</code>, <code>path</code>, <code>secure</code>, <code>http_only</code>, <code>host_only</code>, <code>expires_epoch</code>, and <code>has_expires</code>.</p>
+<div class="api-doc-meta"><strong>CookieJar Methods:</strong></div>
+<ul class="api-doc-params">
+<li><code>set(name, value, domain=&quot;&quot;, path=&quot;/&quot;, secure=false, http_only=false)</code> &ndash; Inserts or updates a cookie.</li>
+<li><code>get(name, default_val=&quot;&quot;, domain=&quot;&quot;, path=&quot;&quot;)</code> &ndash; Retrieves a non-expired cookie value.</li>
+<li><code>contains(name)</code> / <code>remove(name, domain=&quot;&quot;, path=&quot;&quot;)</code> / <code>clear()</code> / <code>size()</code> / <code>to_dict()</code> &ndash; Inspection and mutation helpers.</li>
+<li><code>extract_from_response(req_url, raw_set_cookies)</code> &ndash; Parses <code>Set-Cookie</code> headers (<code>Max-Age</code>, <code>Expires=</code>, <code>Domain</code>, <code>Path</code>, <code>Secure</code>, <code>HttpOnly</code>).</li>
+<li><code>cookie_header_for(url)</code> &ndash; Builds sorted <code>Cookie:</code> header value (longest path first) for <code>url</code>.</li>
+</ul>
+</div>
+
+<h2 id="api-codes">4.1.9 Status Code Lookup (<code>peregrinejet/structures.hpp</code>)</h2>
+<div class="api-doc-card">
+<div class="api-doc-sig">namespace pj::codes</div>
+<p class="api-doc-desc">Human-friendly HTTP status code constants and lookup helpers.</p>
+<div class="api-doc-meta"><strong>Constants &amp; Helpers:</strong></div>
+<ul class="api-doc-params">
+<li><code>2xx</code>: <code>codes::ok</code> (200), <code>codes::created</code> (201), <code>codes::accepted</code> (202), <code>codes::no_content</code> (204).</li>
+<li><code>3xx</code>: <code>codes::moved_permanently</code> (301), <code>codes::found</code> (302), <code>codes::see_other</code> (303), <code>codes::not_modified</code> (304), <code>codes::temporary_redirect</code> (307), <code>codes::permanent_redirect</code> (308).</li>
+<li><code>4xx</code>: <code>codes::bad_request</code> (400), <code>codes::unauthorized</code> (401), <code>codes::forbidden</code> (403), <code>codes::not_found</code> (404), <code>codes::too_many_requests</code> (429).</li>
+<li><code>5xx</code>: <code>codes::internal_server_error</code> (500), <code>codes::bad_gateway</code> (502), <code>codes::service_unavailable</code> (503), <code>codes::gateway_timeout</code> (504).</li>
+<li><code>codes::is_redirect_status(int code)</code> &amp; <code>codes::reason_phrase(int code)</code> &ndash; Redirect classification and canonical HTTP reason phrase lookup.</li>
+</ul>
+</div>
+      </div>
+      <div class="article-nav-grid"><a href="#roadmap" class="article-nav-card prev"><span class="article-nav-label">&larr; Previous</span><span class="article-nav-title">Roadmap &amp; Compatibility</span></a><a href="#faq" class="article-nav-card next"><span class="article-nav-label">Next &rarr;</span><span class="article-nav-title">FAQ &amp; Troubleshooting</span></a></div>
+    </div><div class="doc-article-content" data-doc-id="faq" data-category="Reference" data-title="FAQ &amp; Troubleshooting">
+      <header class="article-header">
+        <span class="article-badge">Reference</span>
+        <h1 class="article-title">FAQ &amp; Troubleshooting</h1>
+        <p class="article-lead">Common questions on thread safety, TLS verification, character encodings, SOCKS proxies, and API design.</p>
+        <div class="article-meta">
+          <span>License: Apache-2.0</span>
+          <span>&bull;</span>
+          <span>Header-Only</span>
+        </div>
+      </header>
+      <div class="rich-text">
+        <h2>Is <code>pj::Session</code> thread-safe?</h2>
+        <p><code>ConnectionPool</code>, <code>CookieJar</code>, and <code>HTTPDigestAuth</code> guard their internal state with <code>std::mutex</code>. For best performance in heavily multi-threaded applications, prefer one <code>pj::Session</code> per worker thread or share a <code>Session</code> knowing that pooled socket borrow/return and cookie updates are mutex-synchronized.</p>
+        <h2>How do <code>Response::body</code> and <code>Response::text()</code> differ?</h2>
+        <p><code>Response::body</code> always contains the raw (decompressed) byte sequence returned by the server. <code>Response::text()</code> decodes non-UTF-8 charsets (<code>ISO-8859-1</code>, <code>Windows-1252</code>, <code>UTF-16LE/BE</code>, <code>UTF-32LE/BE</code>, <code>UTF-8-SIG</code>, <code>ASCII</code>) into UTF-8 using <code>Response::encoding</code>. You can override <code>res.encoding = &quot;windows-1252&quot;;</code> before calling <code>res.text()</code>.</p>
+        <h2>Why use <code>socks5h://</code> instead of <code>socks5://</code>?</h2>
+        <p><code>socks5://</code> attempts local DNS resolution before sending the IP to the SOCKS5 proxy, whereas <code>socks5h://</code> (and <code>socks4a://</code>) forwards the hostname directly to the proxy so DNS resolution happens remotely.</p>
+        <h2>Why is <code>DELETE</code> named <code>pj::del()</code>?</h2>
+        <p><code>delete</code> is a reserved keyword in C++. All other HTTP verbs use their standard lowercase names (<code>get</code>, <code>post</code>, <code>put</code>, <code>patch</code>, <code>head</code>, <code>options</code>, <code>request</code>).</p>
+      </div>
+      <div class="article-nav-grid"><a href="#api-reference" class="article-nav-card prev"><span class="article-nav-label">&larr; Previous</span><span class="article-nav-title">Master API Reference Catalog (4.1 Developer Interface)</span></a><a href="#appendix" class="article-nav-card next"><span class="article-nav-label">Next &rarr;</span><span class="article-nav-title">Appendix: Abbreviations &amp; Acronyms</span></a></div>
+    </div><div class="doc-article-content" data-doc-id="appendix" data-category="Reference" data-title="Appendix: Abbreviations &amp; Acronyms">
+      <header class="article-header">
+        <span class="article-badge">Reference</span>
+        <h1 class="article-title">Appendix: Abbreviations &amp; Acronyms</h1>
+        <p class="article-lead">Complete quick-reference glossary of short forms, acronyms, and abbreviations used throughout PeregrineJet and its documentation.</p>
+        <div class="article-meta">
+          <span>License: Apache-2.0</span>
+          <span>&bull;</span>
+          <span>Header-Only</span>
+        </div>
+      </header>
+      <div class="rich-text">
+        <div class="api-table-filter-bar"><input type="search" class="api-table-filter" placeholder="Filter abbreviations or full forms..." aria-label="Filter abbreviations"><span class="api-table-count"></span></div>
+        <div class="api-table-wrapper"><table class="api-table">
+          <thead><tr><th>Short Form</th><th>Full Form</th><th>Category</th></tr></thead>
+          <tbody>
+            <tr><td><code>HTTP</code></td><td>Hypertext Transfer Protocol</td><td>Networking</td></tr>
+            <tr><td><code>HTTPS</code></td><td>Hypertext Transfer Protocol Secure</td><td>Networking</td></tr>
+            <tr><td><code>HTTP/1.1</code></td><td>Hypertext Transfer Protocol, Version 1.1</td><td>Networking</td></tr>
+            <tr><td><code>HTTP/2</code></td><td>Hypertext Transfer Protocol, Version 2</td><td>Networking</td></tr>
+            <tr><td><code>API</code></td><td>Application Programming Interface</td><td>Networking</td></tr>
+            <tr><td><code>REST</code></td><td>Representational State Transfer</td><td>Networking</td></tr>
+            <tr><td><code>URL</code></td><td>Uniform Resource Locator</td><td>Networking</td></tr>
+            <tr><td><code>URI</code></td><td>Uniform Resource Identifier</td><td>Networking</td></tr>
+            <tr><td><code>IP</code></td><td>Internet Protocol</td><td>Networking</td></tr>
+            <tr><td><code>IPv4</code></td><td>Internet Protocol, Version 4</td><td>Networking</td></tr>
+            <tr><td><code>IPv6</code></td><td>Internet Protocol, Version 6</td><td>Networking</td></tr>
+            <tr><td><code>CIDR</code></td><td>Classless Inter-Domain Routing</td><td>Networking</td></tr>
+            <tr><td><code>DNS</code></td><td>Domain Name System</td><td>Networking</td></tr>
+            <tr><td><code>TCP</code></td><td>Transmission Control Protocol</td><td>Networking</td></tr>
+            <tr><td><code>SOCKS</code></td><td>Socket Secure (proxy protocol: SOCKS4, SOCKS4a, SOCKS5, SOCKS5h)</td><td>Networking</td></tr>
+            <tr><td><code>CRLF</code></td><td>Carriage Return + Line Feed (<code>\r\n</code>)</td><td>Networking</td></tr>
+            <tr><td><code>EOF</code></td><td>End of File</td><td>Networking</td></tr>
+            <tr><td><code>CDN</code></td><td>Content Delivery Network</td><td>Networking</td></tr>
+            <tr><td><code>WWW</code></td><td>World Wide Web</td><td>Networking</td></tr>
+            <tr><td><code>SSE</code></td><td>Server-Sent Events</td><td>Networking</td></tr>
+            <tr><td><code>NDJSON</code></td><td>Newline-Delimited JSON</td><td>Networking</td></tr>
+            <tr><td><code>TLS</code></td><td>Transport Layer Security</td><td>Security &amp; Auth</td></tr>
+            <tr><td><code>mTLS</code></td><td>Mutual Transport Layer Security</td><td>Security &amp; Auth</td></tr>
+            <tr><td><code>SSL</code></td><td>Secure Sockets Layer</td><td>Security &amp; Auth</td></tr>
+            <tr><td><code>SNI</code></td><td>Server Name Indication</td><td>Security &amp; Auth</td></tr>
+            <tr><td><code>CA</code></td><td>Certificate Authority</td><td>Security &amp; Auth</td></tr>
+            <tr><td><code>SAN</code></td><td>Subject Alternative Name</td><td>Security &amp; Auth</td></tr>
+            <tr><td><code>PEM</code></td><td>Privacy-Enhanced Mail (Base64-encoded certificate/key format)</td><td>Security &amp; Auth</td></tr>
+            <tr><td><code>ALPN</code></td><td>Application-Layer Protocol Negotiation</td><td>Security &amp; Auth</td></tr>
+            <tr><td><code>MitM</code></td><td>Man-in-the-Middle (attack)</td><td>Security &amp; Auth</td></tr>
+            <tr><td><code>JWT</code></td><td>JSON Web Token</td><td>Security &amp; Auth</td></tr>
+            <tr><td><code>OAuth</code></td><td>Open Authorization</td><td>Security &amp; Auth</td></tr>
+            <tr><td><code>HMAC</code></td><td>Hash-based Message Authentication Code</td><td>Security &amp; Auth</td></tr>
+            <tr><td><code>MD5</code></td><td>Message-Digest Algorithm 5</td><td>Security &amp; Auth</td></tr>
+            <tr><td><code>SHA</code></td><td>Secure Hash Algorithm (e.g. SHA-1, SHA-256, SHA-512)</td><td>Security &amp; Auth</td></tr>
+            <tr><td><code>EVP</code></td><td>EnVeloPe (OpenSSL high-level cryptographic digest/cipher API)</td><td>Security &amp; Auth</td></tr>
+            <tr><td><code>cnonce</code></td><td>Client Nonce (number used once, in HTTP Digest Auth)</td><td>Security &amp; Auth</td></tr>
+            <tr><td><code>qop</code></td><td>Quality of Protection (in HTTP Digest Auth)</td><td>Security &amp; Auth</td></tr>
+            <tr><td><code>JSON</code></td><td>JavaScript Object Notation</td><td>Data &amp; Encoding</td></tr>
+            <tr><td><code>AST</code></td><td>Abstract Syntax Tree</td><td>Data &amp; Encoding</td></tr>
+            <tr><td><code>ASCII</code></td><td>American Standard Code for Information Interchange</td><td>Data &amp; Encoding</td></tr>
+            <tr><td><code>UTF</code></td><td>Unicode Transformation Format (UTF-8, UTF-16, UTF-32)</td><td>Data &amp; Encoding</td></tr>
+            <tr><td><code>UTF-8-SIG</code></td><td>UTF-8 with Signature (leading Byte Order Mark)</td><td>Data &amp; Encoding</td></tr>
+            <tr><td><code>LE / BE</code></td><td>Little-Endian / Big-Endian</td><td>Data &amp; Encoding</td></tr>
+            <tr><td><code>BOM</code></td><td>Byte Order Mark</td><td>Data &amp; Encoding</td></tr>
+            <tr><td><code>ISO</code></td><td>International Organization for Standardization (e.g. ISO-8859-1)</td><td>Data &amp; Encoding</td></tr>
+            <tr><td><code>IDNA</code></td><td>Internationalized Domain Names in Applications</td><td>Data &amp; Encoding</td></tr>
+            <tr><td><code>RFC</code></td><td>Request for Comments (IETF technical specification)</td><td>Data &amp; Encoding</td></tr>
+            <tr><td><code>gzip</code></td><td>GNU Zip (compressed data format)</td><td>Data &amp; Encoding</td></tr>
+            <tr><td><code>deflate</code></td><td>Deflate lossless data compression algorithm</td><td>Data &amp; Encoding</td></tr>
+            <tr><td><code>pj</code></td><td>Namespace alias for <code>peregrinejet</code></td><td>C++ &amp; Tooling</td></tr>
+            <tr><td><code>I/O</code></td><td>Input / Output</td><td>C++ &amp; Tooling</td></tr>
+            <tr><td><code>Sans-I/O</code></td><td>Protocol implementation decoupled from socket/network I/O</td><td>C++ &amp; Tooling</td></tr>
+            <tr><td><code>RAII</code></td><td>Resource Acquisition Is Initialization</td><td>C++ &amp; Tooling</td></tr>
+            <tr><td><code>POSIX</code></td><td>Portable Operating System Interface</td><td>C++ &amp; Tooling</td></tr>
+            <tr><td><code>IPC</code></td><td>Inter-Process Communication</td><td>C++ &amp; Tooling</td></tr>
+            <tr><td><code>OS</code></td><td>Operating System</td><td>C++ &amp; Tooling</td></tr>
+            <tr><td><code>CI</code></td><td>Continuous Integration</td><td>C++ &amp; Tooling</td></tr>
+            <tr><td><code>ASan</code></td><td>AddressSanitizer</td><td>C++ &amp; Tooling</td></tr>
+            <tr><td><code>UBSan</code></td><td>UndefinedBehaviorSanitizer</td><td>C++ &amp; Tooling</td></tr>
+            <tr><td><code>pthreads</code></td><td>POSIX Threads</td><td>C++ &amp; Tooling</td></tr>
+            <tr><td><code>ws2_32</code></td><td>Windows Sockets 2 (32-bit import library name)</td><td>C++ &amp; Tooling</td></tr>
+            <tr><td><code>FIONBIO</code></td><td>File I/O Non-Blocking I/O (Winsock <code>ioctlsocket</code> command)</td><td>C++ &amp; Tooling</td></tr>
+            <tr><td><code>KB</code></td><td>Kilobyte</td><td>C++ &amp; Tooling</td></tr>
+            <tr><td><code>SPDX</code></td><td>Software Package Data Exchange</td><td>Licensing</td></tr>
+            <tr><td><code>LGPL</code></td><td>GNU Lesser General Public License</td><td>Licensing</td></tr>
+            <tr><td><code>GNU</code></td><td>GNU&rsquo;s Not Unix</td><td>Licensing</td></tr>
+            <tr><td><code>MIT</code></td><td>Massachusetts Institute of Technology (permissive license)</td><td>Licensing</td></tr>
+            <tr><td><code>BSD</code></td><td>Berkeley Software Distribution (permissive license)</td><td>Licensing</td></tr>
+            <tr><td><code>LTS</code></td><td>Long-Term Support</td><td>Licensing</td></tr>
+            <tr><td><code>FAQ</code></td><td>Frequently Asked Questions</td><td>Licensing</td></tr>
+          </tbody>
+        </table></div>
+      </div>
+      <div class="article-nav-grid"><a href="#faq" class="article-nav-card prev"><span class="article-nav-label">&larr; Previous</span><span class="article-nav-title">FAQ &amp; Troubleshooting</span></a></div>
+    </div>
+        </article>
+      </div>
+
+      <!-- Footer -->
+      <footer class="footer">
+        <div class="footer-top">
+          <div class="footer-brand">
+            <div style="display: flex; align-items: center; gap: 10px;">
+              <img src="assets/logo.svg" alt="PeregrineJet Logo" class="nav-brand-logo-img">
+              <span style="font-weight: 700; font-size: 1.1rem;">PeregrineJet — Modern C++ HTTP Client</span>
+            </div>
+            <p style="font-size: 0.85rem; color: var(--text-muted); margin-top: 8px;">
+              Lightweight, header-only C++ HTTP/HTTPS client library, companion to Peregrine++.
+            </p>
+          </div>
+          <div class="footer-links">
+            <a href="#home" class="footer-link">Home</a>
+            <a href="#quickstart" class="footer-link">Quickstart</a>
+            <a href="#download" class="footer-link">Download</a>
+            <a href="https://github.com/harshadkanani8/peregrinejet" target="_blank" rel="noopener"
+              class="footer-link">GitHub</a>
+            <a href="#architecture" class="footer-link">Architecture</a>
+            <a href="#examples-hub" class="footer-link">Examples</a>
+            <a href="#api-reference" class="footer-link">API Catalog</a>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <div>Copyright &copy; 2026 Harshad Kanani. All rights reserved. Distributed under the Apache License 2.0 (Apache-2.0).</div>
+          <div>Header-Only &bull; 42/42 Tests Passed (ASan + UBSan)</div>
+        </div>
+      </footer>
+
+    </main>
+  </div>
+
+  <!-- Search Modal Overlay (Ctrl+K) -->
+  <div class="search-modal-backdrop" id="searchModal">
+    <div class="search-modal-card">
+      <div class="search-modal-header">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="11" cy="11" r="8"></circle>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+        </svg>
+        <input type="text" class="search-modal-input" id="searchInput" placeholder="Search documentation, classes, methods..." autocomplete="off">
+        <kbd class="search-shortcut">ESC</kbd>
+      </div>
+      <div class="search-results-list" id="searchResults"></div>
+    </div>
+  </div>
+
+  <!-- Floating Back to Top Button -->
+  <button class="back-to-top-btn" id="backToTopBtn" aria-label="Back to top" title="Back to top">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+      <polyline points="18 15 12 9 6 15"></polyline>
+    </svg>
+  </button>
+
+  <script src="js/search_index.js"></script>
+  <script src="js/app.js"></script>
+</body>
+
+</html>

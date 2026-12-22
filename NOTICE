@@ -1,0 +1,9 @@
+PeregrineJet
+Copyright 2026 Harshad Kanani
+
+This product includes software developed by Harshad Kanani as part of
+the PeregrineJet C++11 HTTP client library project.
+
+PeregrineJet does not bundle or vendor third-party source code. It links
+against external system/third-party libraries (OpenSSL, Threads, optional
+zlib, and ws2_32 on Windows); see THIRD_PARTY_LICENSES.md for details.

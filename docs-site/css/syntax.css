@@ -1,0 +1,43 @@
+/* ==========================================================================
+   Syntax Highlighting CSS for Code Blocks
+   Clean GitHub/Notate Palette with Light & Dark Theme Support
+   ========================================================================== */
+
+.code-content {
+  font-family: var(--font-mono);
+  font-size: 0.88rem;
+  line-height: 1.6em;
+}
+
+/* Light Theme Syntax */
+.hl-keyword { color: #d73a49; font-weight: 600; }
+.hl-type { color: #005cc5; font-weight: 600; }
+.hl-string { color: #032f62; }
+.hl-comment { color: #6a737d; font-style: italic; }
+.hl-number { color: #005cc5; }
+.hl-function { color: #6f42c1; font-weight: 600; }
+.hl-preprocessor { color: #d73a49; }
+.hl-variable { color: #24292e; }
+.hl-macro { color: #e36209; }
+
+/* Dark Theme Syntax */
+[data-theme="dark"] .hl-keyword { color: #ff7b72; font-weight: 600; }
+[data-theme="dark"] .hl-type { color: #79c0ff; font-weight: 600; }
+[data-theme="dark"] .hl-string { color: #a5d6ff; }
+[data-theme="dark"] .hl-comment { color: #8b949e; font-style: italic; }
+[data-theme="dark"] .hl-number { color: #79c0ff; }
+[data-theme="dark"] .hl-function { color: #d2a8ff; font-weight: 600; }
+[data-theme="dark"] .hl-preprocessor { color: #ff7b72; }
+[data-theme="dark"] .hl-variable { color: #c9d1d9; }
+[data-theme="dark"] .hl-macro { color: #ffa657; }
+
+pre.code-content code {
+  background: transparent;
+  border: none;
+  padding: 0;
+  font-family: inherit;
+  font-size: inherit;
+  color: inherit;
+  display: block;
+  white-space: pre;
+}
